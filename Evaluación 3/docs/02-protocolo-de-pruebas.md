@@ -1,6 +1,6 @@
 # Etapa 2 — Criterios de aceptación y protocolo de pruebas (Evaluación 3)
 
-**Caso 22 «El Mediterráneo»** · **Protocolo v1.0** · Redactado: 2026-11-29 · Línea base: commit `e3935e4` (ver `01-linea-base-y-alcance.md`)
+**Caso 22 «El Mediterráneo»** · **Protocolo v1.2** · Redactado: 2026-11-29 · Línea base: commit `e3935e4` (ver `01-linea-base-y-alcance.md`)
 
 > **Regla de oro:** estos criterios se fijan **antes** de ejecutar. Si después de una ejecución hay que cambiar un criterio, se registra en la §2.8 (control de cambios) con su motivo y las pruebas que deben repetirse. **No** se borra un criterio para convertir un fallo en aprobación.
 > Cadena de cada afirmación: `Requisito → CA → Prueba (P) → Ejecución (RUN) → Evidencia (E) → Conclusión`.
@@ -16,7 +16,7 @@
 | Verificación independiente de datos | `py scripts\verificar_persistencia.py` (SQLite solo lectura) **y/o** consulta autorizada posterior por la API con otra sesión. Nunca basta con el mensaje de la pantalla que ejecutó la acción |
 | Viewports | Escritorio **1366×768** · Móvil **390×844** (emulación de DevTools; se declara como emulación) |
 | Protección de datos | Excluir contraseñas, cookie `Cookie`/`Set-Cookie`, tokens y `.env` de cualquier captura, HAR o log entregado |
-| Estados de resultado | **Aprobada · Fallida · Bloqueada · No ejecutada** (con motivo en las tres últimas). Un rechazo previsto correcto cuenta como **aprobada** |
+| Estados de resultado | **Aprobada, Fallida, Bloqueada, No ejecutada**. Se admite **Parcial** solo para una ejecución incompleta o con evidencia insuficiente; debe indicarse que falta. Un rechazo previsto correcto cuenta como **Aprobada**. |
 
 ## 2.2 Criterios de aceptación
 
@@ -243,5 +243,6 @@ Marcar por viewport (anotar dimensiones y navegador) — escritorio 1366×768 ·
 |---|---|---|---|---|---|
 | v1.0 | 2026-11-29 | Silenay Sarmiento | Versión inicial (CA01–CA30, P01–P27) | — | — |
 | v1.1 | 2026-11-30 | Alejandro Narváez | Revisión cruzada aprobada. Incorporación de suite E2E real y control de fallo parcial Clients en GraphQL | Etapa 2, paso 6 | P06–P09 |
+| v1.2 | 2026-11-30 | Alejandro Narváez | Se incorpora estado Parcial para ejecuciones incompletas/evidencia insuficiente; no cambia los criterios | Auditoría de trazabilidad del expediente | Completar P05, P07, P09, P12, P13 y registrar P14-P26 |
 
 **Pendiente de la etapa:** que la **otra persona del equipo ejecute las instrucciones de al menos un recorrido** (RC1) sin ayuda, y anote si un criterio le resultó ambiguo. Cualquier ajuste se registra arriba.

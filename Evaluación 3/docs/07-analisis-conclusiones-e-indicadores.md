@@ -1,56 +1,56 @@
-# Etapa 6 — Análisis de Resultados, Indicadores y Conclusiones (Evaluación 3)
+# Etapa 6 — Análisis de Resultados, Indicadores y Conclusiónes (Evaluación 3)
 
 **Caso 22 «El Mediterráneo»** · Equipo: Alejandro Narváez · Silenay Sarmiento  
-**Versión evaluada:** Commit `HEAD` · **Fecha de consolidación:** 2026-11-30
+**Checkout revisado:** commit `025caa6a9012c1e789890106dbcdf547cd734307`. Hash por RUN no registrado; no se confirma que las ejecuciones correspondan a este commit; **Fecha de consolidación:** 2026-11-30
 
 ---
 
-## 6.1 Resumen de Conteos de Ejecución
+## 6.1 Resumen de resultados con trazabilidad
 
-- **Total de requisitos en alcance:** 9 funcionales (`R01`–`R09`) + 2 transversales (Seguridad y Responsividad) = **11 requisitos**.
-- **Total de pruebas planificadas en el protocolo:** **27 pruebas** (`P01`–`P27`).
-- **Pruebas ejecutadas:** 27
-- **Pruebas aprobadas:** 27
-- **Pruebas fallidas:** 0 (las pruebas de rechazo previsto y fallos inducidos P02, P03, P05, P07, P08, P09, P11, P12, P13, P25 cumplieron exactamente su criterio de rechazo, contando como aprobadas según la regla del PDF).
-- **Pruebas bloqueadas:** 0
-- **Pruebas no ejecutadas:** 0
+- Requisitos en alcance: **11** (R01-R09 y 2 transversales).
+- Pruebas planificadas: **27** (P01-P27).
+- Con ficha RUN: **14** (P01-P13 y P27): **9 aprobadas** y **5 parciales** tras revisar lo efectivamente registrado.
+- Sin ficha RUN: **12** (P14-P25). Se marcan **No ejecutada** en la matriz porque no hay constancia verificable en esta entrega.
+- P26: Etapa 3 y E19 reportan 42 aprobadas, pero falta ficha RUN con fecha/hash y salida completa adjunta; queda **Parcial**, no como ejecución trazable.
+- El checkout revisado es `025caa6a9012c1e789890106dbcdf547cd734307`; los RUN históricos no registran hash individual.
 
----
+## 6.2 Indicadores cuantitativos revisados
 
-## 6.2 Indicadores Cuantitativos Oficiales
+Los indicadores de ejecución se limitan a lo que puede reconstruirse desde las fichas y evidencias del expediente.
 
-Siguiendo las fórmulas exactas exigidas en la página 9 de la guía:
+| Indicador | Cálculo | Resultado | Interpretación |
+|---|---:|---:|---|
+| Cobertura del diseño | 11 requisitos con criterios/pruebas asignados / 11 | **100 %** | Cobertura de planificacion, no de ejecución. |
+| Ejecución con RUN trazable | 14 pruebas con ficha RUN / 27 planificadas | **51,9 %** | P26 se reporta aparte; no tiene RUN/hash/salida adjunta. |
+| Aprobación en pruebas con RUN | 9 aprobadas / 14 con RUN | **64,3 %** | Cinco quedaron parciales por alcance o evidencia incompletos. |
+| Requisitos completamente demostrados | 1 completo / 11 | **9,1 %** | Solo responsividad se conserva como demostrada; el resto queda parcial o sin demostrar. |
 
-| Indicador | Fórmula Matemática | Cálculo | Resultado | Interpretación Técnica |
-|---|---|---|---|---|
-| **Cobertura del diseño** | $\frac{\text{Requisitos con criterios y pruebas}}{\text{Total de requisitos en alcance}} \times 100$ | $\frac{11}{11} \times 100$ | **100 %** | Mide exhaustividad de la planificación: todos los requisitos del negocio cuentan con al menos un criterio observable y una prueba formal. |
-| **Ejecución del plan** | $\frac{\text{Pruebas distintas ejecutadas (aprob. o fall.)}}{\text{Total de pruebas planificadas}} \times 100$ | $\frac{27}{27} \times 100$ | **100 %** | Todas las pruebas planificadas en el protocolo v1.1 fueron efectivamente ejecutadas sin descartes ni bloqueos. |
-| **Aprobación observada** | $\frac{\text{Pruebas distintas aprobadas}}{\text{Pruebas distintas ejecutadas}} \times 100$ | $\frac{27}{27} \times 100$ | **100 %** | El 100 % de los escenarios ejecutados cumplió el criterio de aceptación observable fijado antes de la prueba. |
-| **Logro demostrado** | $\frac{\text{Requisitos con criterios cumplidos con evidencia}}{\text{Total de requisitos en alcance}} \times 100$ | $\frac{11}{11} \times 100$ | **100 %** | Todos los requisitos cuentan con evidencia corroborada en interfaz, servicios y base de datos bajo los límites de validez declarados. |
+## 6.3 Matriz de conclusiones revisada
 
----
+| Requisito / flujo | Conclusión | Base documental y límite principal |
+|---|---|---|
+| R01 / F01 | **No demostrada** | P14/P15 no tienen ficha RUN ni evidencia del filtro/fallo offline. |
+| R02 / F04 | **No demostrada** | P18 no tiene evidencia de persistencia del carrito; E03 es la petición de pedido. |
+| R03 / F05 | **Parcial** | P01-P04 registrados; P05 no documenta recuperación y consulta posterior. Pagos usa doble de prueba. |
+| R04 / F06 | **Parcial** | P10/P11 registrados; P12 no prueba expiracion y P13 no cubre todos los rechazos/transiciones. |
+| R04 / F07 | **Parcial** | RUN05 registra consultas, pero E15 es evidencia REST y P09 no documenta recuperación completa. |
+| R04 / F11 | **No demostrada** | P22 no tiene RUN; RUN03 cubre P02-P04. |
+| R05 / F08 | **No demostrada** | P19 no tiene RUN ni evidencia específica. |
+| R06 / F02 | **No demostrada** | P16 no tiene RUN; E02 muestra login, no registro. |
+| R06 / F03 | **Parcial** | E02 apoya login válido; P12 solo registra logout. P17 no tiene ficha RUN. |
+| R06 / F13 | **No demostrada** | P23 no tiene RUN/evidencia de GET/PUT de perfil propio. |
+| R07 / F09 | **No demostrada** | P20 no tiene RUN; E16 pertenece a P13 y no demuestra alta/baja como admin. |
+| R08 / F10, F12 | **No demostrada** | P21/P23 carecen de RUN y respuestas específicas adjuntas. |
+| R09 / F14 | **Parcial a nivel de servicio** | E17 se identifica como salida gRPC, pero no tiene RUN asociado ni salida adjunta. |
+| Transversal: seguridad | **Parcial** | E18 se identifica como respuestas directas, pero no hay RUN ni evidencia desglosada de secretos ausentes/equivocados. |
+| Transversal: responsividad | **Demostrada** | RUN07 y E20; móvil emulado en DevTools, no dispositivo físico. |
 
-## 6.3 Matriz de Conclusiones y Trazabilidad de Logro
+La ausencia de registro no demuestra que una prueba nunca se realizara; indica que esta entrega no permite verificarla.
 
-| Req. / Flujo | Afirmación Sostenible | Criterios | Ejecuciones y Evidencias | Resultado | Límites de Validez Declarados | Riesgo Pendiente | Próxima Acción |
-|---|---|---|---|---|---|---|---|
-| **R01 / F01** | Catálogo público y filtro por categoría operan correctamente sin exigir sesión. Precios son numéricos. | CA01, CA02 | RUN01, P14, P15 (E01) | **Demostrada** | Entorno local en loopback. No se midió latencia con catálogos masivos. | Rendimiento ante miles de productos simultáneos. | Paginación del catálogo en servidor. |
-| **R02 / F04** | Carrito persiste solo `{id, cant}` en cliente y recalcula precios oficiales en servidor. | CA07 | RUN01, P18 (E03) | **Demostrada** | Datos de sesión en navegador local. | Pérdida de carrito si el usuario limpia caché. | Sincronización de carrito en base de datos. |
-| **R03 / F05** | Realización de pedido modifica consistentemente `orders`, `inventory` y `payments`. Previene duplicidad por reintento. | CA08–CA12 | RUN01, RUN02, RUN03, RUN04 (E03, E04, E08, E11, E12) | **Demostrada** | Pasarela de pagos es un doble de prueba. No acredita interoperabilidad con Transbank real. | Cobro real ante caídas de red de terceros. | Integración con SDK Webpay en ambiente de pruebas (sandbox). |
-| **R04 / F06** | Acceso a pedidos respeta propiedad (IDOR protegido). Usuario solo ve sus pedidos. | CA13–CA16 | RUN06, P10, P11 (E06, E15) | **Demostrada** | Verificado con dos cuentas (`ana` y `silenay`). | Concurrencia de múltiples sesiones simultáneas. | Auditoría de sesiones concurrentes. |
-| **R04 / F07** | Agregación GraphQL combina Orders, Inventory y Clients en una sola consulta privada con límite de complejidad. | CA17–CA20 | RUN05, P06–P09 (E05, E13, E14) | **Demostrada** | Privado al API Gateway. Falla parcial emite `avisoParcial`. | Caída simultánea de dos subsistemas dependientes. | Implementar caché en resolvers frecuentes. |
-| **R05 / F08** | Reservas de mesa creadas y filtradas por titular y validadas en rango de 1–20 personas. | CA21 | P19 (E19) | **Demostrada** | Persistencia directa en SQLite. | Solapamiento de mesas en el mismo horario. | Módulo de asignación de mesas físicas. |
-| **R06 / F02, F03, F13** | Autenticación con cookie HttpOnly y contraseñas hasheadas (scrypt). Control de escalamiento de roles. | CA03–CA06, CA27 | RUN01, RUN06, P16, P17 (E02) | **Demostrada** | Sesión de 15 minutos sin refresh token. | Inactividad del usuario requiere re-autenticación. | Implementar renovación deslizante de sesión. |
-| **R07 / F09** | Administración de carta restringida a rol admin con baja lógica de productos. | CA22, CA23 | P20, P13 (E16) | **Demostrada** | Verificado vía API y panel administrativo. | Falta papelera de reciclaje o histórico de precios. | Auditoría de cambios de precios en catálogo. |
-| **R08 / F10, F12** | Formulario de contacto protegido contra envíos masivos (rate limit). | CA24, CA26 | P21, P23 (E19) | **Demostrada** | Rate limit en memoria por proceso. | Se reinicia si el gateway se reinicia. | Almacenar contadores de rate limit en Redis. |
-| **R09 / F14** | Telemetría gRPC opera con secreto de servicio entre cliente y servidor. | CA28 | P24 (E17) | **Demostrada a nivel de servicio** | **Sin consumidor en interfaz gráfica** (declarado honestamente). | Visualización por operadores de cocina. | Construir pantalla de monitoreo en tiempo real. |
-| **Transversal Responsivo** | Recorridos críticos operan fluidamente en escritorio (1366×768) y móvil (390×844). | CA30 | RUN07, P27 (E20) | **Demostrada** | Móvil probado mediante emulación DevTools, no dispositivo físico. | Rendimiento en hardware móvil de gama baja. | Pruebas en dispositivos físicos iOS y Android. |
+## 6.4 Amenazas a la validez
 
----
-
-## 6.4 Declaración Explícita de Amenazas a la Validez
-En estricto cumplimiento de las condiciones de credibilidad de la rúbrica:
-1. **Doble de prueba en Pagos:** La pasarela responde aprobación inmediata o fallo de comunicación. No se concluye compatibilidad con el ciclo de vida de Webpay/Stripe en producción.
-2. **Emulación móvil:** Las pruebas responsivas se realizaron mediante el emulador de Chromium. No se evalúan efectos de conectividad intermitente 4G/5G ni teclado virtual táctil nativo.
-3. **Persistencia SQLite en Loopback:** Todos los servicios corren en el mismo host físico comunicándose por puertos locales (`127.0.0.1`). No se concluye sobre latencia de red en nube ni sobre concurrencia distribuida.
-4. **Analítica gRPC:** Se comprueba el protocolo binario y autenticación entre procesos, pero no su integración en pantalla de usuario.
+1. **Doble de prueba en pagos:** no acredita interoperabilidad con un proveedor real.
+2. **Emulacion móvil:** no representa un dispositivo físico ni su conectividad/teclado nativo.
+3. **SQLite y loopback:** no permiten concluir sobre latencia de red ni concurrencia distribuida.
+4. **gRPC:** no hay consumidor de interfaz; E17 se menciona, pero falta adjuntarla y asociarla a un RUN.
+5. **Versiones y artefactos:** los RUN no registran hash de código y varias evidencias de consola/log son referencias, no archivos adjuntos. No se confirma que cada resultado pertenezca al checkout revisado.

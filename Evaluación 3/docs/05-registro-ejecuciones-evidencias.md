@@ -1,7 +1,7 @@
 # Etapa 4 — Registro de Ejecuciones y Paquete de Evidencias Trazables (Evaluación 3)
 
 **Caso 22 «El Mediterráneo»** · Equipo: Alejandro Narváez · Silenay Sarmiento  
-**Versión evaluada:** Commit `HEAD` · **Entorno:** Windows 10, PowerShell, Python 3.12, SQLite  
+**Checkout revisado:** commit `025caa6a9012c1e789890106dbcdf547cd734307`. Hash por RUN no registrado; no se confirma que las ejecuciones correspondan a este commit; **Entorno:** Windows 10, PowerShell, Python 3.12, SQLite
 **Navegadores y Viewports:** Google Chrome Desktop (1366×768) y Chrome Mobile DevTools Emulation (390×844)
 
 ---
@@ -84,7 +84,7 @@
 - **Precondiciones:** Microservicio Payments (:9004) detenido intencionalmente.
 - **Procedimiento:** Enviar pedido válido de 1× Hummus Especial.
 - **Resultado Observado:** Orders detecta la indisponibilidad de Payments; no declara el pedido como pagado. El pedido se persiste con `status="pending"`. La tabla `dbPayments.payments` registra 0 filas. El stock permanece reservado.
-- **Estado de la prueba:** **APROBADA** (Evidencia E12).
+- **Estado de la prueba:** **PARCIAL** (Evidencia E12). Falta documentar restauracion de Payments y consulta posterior.
 - **Límite de validez documentado:** No existe servicio de reintento automático en segundo plano; requiere intervención administrativa o reintento de pago.
 
 ---
@@ -94,9 +94,9 @@
 - **Fecha y Hora:** 2026-11-30 13:25:00 -03:00
 - **Ejecutor:** Silenay Sarmiento
 - **P06 (Éxito agregación titular):** Consulta `resumenPedido` devuelve datos sincronizados de Orders (totales), Inventory (categoría/foto) y Clients (perfil de Ana). -> **APROBADA** (Evidencias E05, E07).
-- **P07 (Acceso ajeno denegado):** Usuario `silenay` consultando pedido de `ana` recibe `data: null` y error de autorización sin filtrar datos personales. Admin sí puede visualizarlo. -> **APROBADA** (Evidencia E15).
+- **P07:** RUN05 reporta `data: null` para silenay y acceso para admin. -> **PARCIAL**: E15 esta indexada para IDOR REST P11; falta adjuntar la respuesta GraphQL de P07.
 - **P08 (Límite de profundidad):** Consulta con profundidad 7 es interceptada por el middleware de seguridad y rechazada con HTTP 400 antes de ejecutar resolvers. -> **APROBADA** (Evidencia E13).
-- **P09 (Falla parcial Inventory/Clients):** Con Inventory desconectado, `resumenPedido` retorna HTTP 200 con los datos base y el campo `avisoParcial` informando la falta temporal del catálogo. -> **APROBADA** (Evidencia E14).
+- **P09:** E14 registra HTTP 200 y `avisoParcial` cuando Inventory cae. -> **PARCIAL**: falta documentar la consulta tras recuperar Inventory. La prueba unitaria de Clients descrita en Etapa 5 no sustituye la ejecución formal P09.
 
 ---
 
@@ -106,8 +106,8 @@
 - **Ejecutor:** Alejandro Narváez
 - **P10 (Consulta propia y persistencia de sesión):** `ana` visualiza sus pedidos en `/site/mis-pedidos.html`; persisten tras recargar y reabrir sesión. -> **APROBADA** (Evidencia E06).
 - **P11 (IDOR en REST):** `silenay` ejecutando `GET /api/orders/{id_ana}` recibe HTTP 403 Forbidden. -> **APROBADA** (Evidencia E15).
-- **P12 (Sesión revocada y logout):** Tras `POST /auth/logout`, reutilizar la cookie previa genera HTTP 401 inmediato. -> **APROBADA**.
-- **P13 (Permisos por Rol):** Usuario regular `ana` intentando `PATCH /api/orders/1/status` recibe HTTP 403. Administrador ejecutando transición válida recibe HTTP 200. -> **APROBADA** (Evidencia E16).
+- **P12:** el logout y la cookie reutilizada dan 401. -> **PARCIAL**: faltan los escenarios sin cookie y de sesión expirada.
+- **P13:** user recibe 403 en PATCH y admin recibe 200 en transición válida. -> **PARCIAL** (E16): faltan transición inválida, cambios de carta y PUT/DELETE.
 
 ---
 
@@ -125,3 +125,9 @@
   - [x] Mensajes de error y validación completamente visibles en pantalla móvil.
   - [x] Mismo backend REST/GraphQL consumido y mismas respuestas registradas en ambos viewports.
 - **Estado de la prueba:** **APROBADA** (Evidencia E20).
+
+## 4.3 Revisión de trazabilidad del expediente
+
+Las fichas RUN01-RUN07 cubren P01-P13 y P27. P14-P25 no tienen ficha RUN en este expediente; se marcan como **No ejecutada** a efectos de entrega porque no hay constancia verificable aquí. Esto no afirma que el equipo nunca las haya realizado. P26 se reporta como 42 pruebas aprobadas en Etapa 3 y E19, pero no tiene RUN propio, hash asociado ni salida completa adjunta; queda **Parcial**.
+
+El checkout revisado es `025caa6a9012c1e789890106dbcdf547cd734307`. Los RUN no registran el hash utilizado, por lo que no se afirma que todos se ejecutaran sobre este commit.
