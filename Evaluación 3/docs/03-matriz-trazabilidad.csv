@@ -1,0 +1,18 @@
+﻿Requisito;Flujo;Pantalla;Rol;Servicio/integración;Criterio;Prueba;Ejecución (RUN);Evidencia (E);Resultado;Conclusión (demostrada/parcial/no demostrada);Límite de validez
+R01;F01;PAN02,PAN03;Anónimo;gateway→inventory (S01);CA01,CA02;P14,P15;PENDIENTE (Etapa 4);;;;
+R02;F04;PAN04;Anónimo/user;navegador + /public/menu;CA07;P18;PENDIENTE (Etapa 4);;;;
+R03;F05;PAN05,PAN09;user/admin;gateway→auth→orders→inventory+payments (S06);CA08,CA09,CA10,CA11,CA12;P01,P02,P03,P04,P05;PENDIENTE (Etapa 4);;;;
+R04;F06;PAN11;user/admin;gateway→orders (S07,S08);CA13,CA14,CA15,CA16;P10,P11,P12,P13;PENDIENTE (Etapa 4);;;;
+R04;F07;PAN09;user/admin;gateway→graphql→orders+inventory+clients (S14);CA17,CA18,CA19,CA20;P06,P07,P08,P09;PENDIENTE (Etapa 4);;;;
+R04;F11;— (sin UI);admin;gateway→orders→inventory (S09);CA25;P22;PENDIENTE (Etapa 4);;;;
+R05;F08;PAN06;user/admin;gateway→orders (S10,S11);CA21;P19;PENDIENTE (Etapa 4);;;;
+R06;F02;PAN10;Anónimo;gateway→auth→clients (S02);CA03,CA04;P16;PENDIENTE (Etapa 4);;;;
+R06;F03;PAN10;Anónimo/user/admin;gateway→auth (S03–S05);CA05,CA06,CA15;P17,P12;PENDIENTE (Etapa 4);;;;
+R06;F13;—;user/admin;gateway→clients (S17);CA27;P23;PENDIENTE (Etapa 4);;;;
+R07;F09;PAN11;admin;gateway→inventory (S12,S13);CA22,CA23;P20;PENDIENTE (Etapa 4);;;;
+R08;F10;PAN08;Anónimo;gateway→clients (S15);CA24;P21;PENDIENTE (Etapa 4);;;;
+R08;F12;— (sin UI);admin;gateway→clients (S16);CA26;P23;PENDIENTE (Etapa 4);;;;
+R09;F14;— (sin UI);Servicio interno;gRPC delivery_telemetry;CA28;P24;PENDIENTE (Etapa 4);;;;
+Transversal (seguridad);F15;—;Cualquiera;Servicios privados / payments;CA29;P25;PENDIENTE (Etapa 4);;;;
+Transversal (responsivo);RC1–RC3,F01–F04;Todas;user/admin;Frontend ↔ mismo backend;CA30;P27;PENDIENTE (Etapa 4);;;;
+Transversal (regresión);Todos;—;—;Suite automática (41);—;P26;PENDIENTE (Etapa 4);;;;
