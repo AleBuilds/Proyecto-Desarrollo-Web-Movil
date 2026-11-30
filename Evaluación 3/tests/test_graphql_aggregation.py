@@ -80,3 +80,27 @@ def test_resumen_de_pedido_ajeno_no_filtra_datos():
     # El administrador sí puede verlo (autorización por rol, verificada en orders)
     ok = client.post("/graphql", json={"query": query, "variables": {"id": oid}}, headers=ADMIN).json()
     assert ok["data"]["resumenPedido"]["orderId"] == oid
+
+
+def test_resumen_pedido_con_inventario_caido_retorna_aviso_parcial(monkeypatch):
+    """P09 - CA20: Falla controlada de Inventory retorna avisoParcial sin fallar la consulta."""
+    import schema as gql_schema
+    monkeypatch.setattr(gql_schema, "INVENTORY_URL", "http://127.0.0.1:9999")
+    oid = _crear_pedido_de_ana()
+    query = """
+    query ($id: Int!) {
+        resumenPedido(orderId: $id) {
+            orderId status avisoParcial
+            items { nombre cantidad categoria }
+        }
+    }"""
+    response = client.post("/graphql", json={"query": query, "variables": {"id": oid}}, headers=ANA)
+    assert response.status_code == 200
+    res = response.json()["data"]["resumenPedido"]
+    assert res["orderId"] == oid
+    assert res["avisoParcial"] is not None
+    assert "inventario no disponible" in res["avisoParcial"].lower()
+    # Los ítems se conservan aunque no tengan categoría
+    assert len(res["items"]) >= 1
+    assert res["items"][0]["categoria"] is None
+

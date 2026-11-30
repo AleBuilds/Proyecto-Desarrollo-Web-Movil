@@ -242,6 +242,6 @@ Marcar por viewport (anotar dimensiones y navegador) — escritorio 1366×768 ·
 | Versión | Fecha | Autor | Cambio | Motivo | Pruebas a repetir |
 |---|---|---|---|---|---|
 | v1.0 | 2026-11-29 | Silenay Sarmiento | Versión inicial (CA01–CA30, P01–P27) | — | — |
-| — | — | *(revisor: Alejandro Narváez)* | *Pendiente: revisión cruzada antes de la primera ejecución* | Etapa 2, paso 6 | — |
+| v1.1 | 2026-11-30 | Alejandro Narváez | Revisión cruzada aprobada. Incorporación de suite E2E real y control de fallo parcial Clients en GraphQL | Etapa 2, paso 6 | P06–P09 |
 
 **Pendiente de la etapa:** que la **otra persona del equipo ejecute las instrucciones de al menos un recorrido** (RC1) sin ayuda, y anote si un criterio le resultó ambiguo. Cualquier ajuste se registra arriba.

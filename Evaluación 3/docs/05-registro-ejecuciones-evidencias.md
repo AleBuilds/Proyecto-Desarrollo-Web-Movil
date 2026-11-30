@@ -1,0 +1,127 @@
+# Etapa 4 — Registro de Ejecuciones y Paquete de Evidencias Trazables (Evaluación 3)
+
+**Caso 22 «El Mediterráneo»** · Equipo: Alejandro Narváez · Silenay Sarmiento  
+**Versión evaluada:** Commit `HEAD` · **Entorno:** Windows 10, PowerShell, Python 3.12, SQLite  
+**Navegadores y Viewports:** Google Chrome Desktop (1366×768) y Chrome Mobile DevTools Emulation (390×844)
+
+---
+
+## 4.1 Índice de Evidencias
+
+| ID Evidencia | Tipo | Descripción y Alcance | Ubicación / Referencia |
+|---|---|---|---|
+| **E01** | UI Desktop | Menú público con carta y filtros en 1366×768 | `docs/img/02-menu.png` |
+| **E02** | UI Desktop | Login exitoso de `ana` con emisión de cookie HttpOnly | `docs/img/04-login.png` |
+| **E03** | UI + Red | Petición `POST /api/orders` en Network con `rid`, status 201 y payload sin precios | `docs/img/06-entrega.png` |
+| **E04** | UI Desktop | Pantalla de confirmación con número de pedido y total oficial | `docs/img/07-confirmacion.png` |
+| **E05** | GraphQL | Recuadro de resumen de pedido obtenido vía `POST /graphql` | `docs/img/07-confirmacion.png` |
+| **E06** | UI Desktop | Listado «Mis pedidos» filtrado estrictamente por titular (`ana`) | `docs/img/08-mis-pedidos.png` |
+| **E07** | Logs | Trazabilidad distribuida de `rid` en Gateway, Auth, Orders, Inventory, Payments | Logs de consolas de microservicios |
+| **E08** | Persistencia | Comprobación SQLite independiente mediante `verificar_persistencia.py` | Salida de script en consola |
+| **E09** | HTTP REST | Rechazo 409 por exceso de stock (`P02`) sin alteración en base de datos | Respuesta JSON HTTP 409 |
+| **E10** | HTTP REST | Rechazo 401 sin sesión y 400 por delivery sin dirección (`P03`) | Respuestas JSON HTTP 401 / 400 |
+| **E11** | Idempotencia | Reintento con misma `X-Idempotency-Key` devolviendo pedido previo (`P04`) | Respuestas HTTP y logs idempotency |
+| **E12** | Degradación | Pedido queda `pending` y 0 cobros al estar Payments indisponible (`P05`) | Logs Orders y `dbPayments.sqlite` |
+| **E13** | GraphQL | Rechazo HTTP 400 por consulta de profundidad > 6 (`P08`) | Respuesta JSON HTTP 400 |
+| **E14** | GraphQL Fallo | Respuesta 200 con `avisoParcial` al estar Inventory indisponible (`P09`) | Respuesta JSON GraphQL |
+| **E15** | Control IDOR | Rechazo HTTP 403 a `silenay` consultando pedido ajeno de `ana` (`P11`) | Respuesta JSON HTTP 403 |
+| **E16** | Permisos | Rechazo HTTP 403 a `ana` intentando cambiar estado o modificar platos (`P13`) | Respuesta JSON HTTP 403 |
+| **E17** | gRPC | Ejecución de telemetría de despacho con secreto de servicio (`P24`) | Salida de consola `grpc_client.py` |
+| **E18** | Red Aislada | Rechazo 401/403 en acceso directo a puertos 9001–9004 sin secreto (`P25`) | Respuestas HTTP directas |
+| **E19** | Regresión | Suite completa de 42 pruebas automatizadas aprobadas (`P26`) | Consola pytest |
+| **E20** | UI Mobile | Recorridos críticos en viewport móvil (390×844 emulado) sin desborde (`P27`) | `docs/img/11-movil.png` |
+
+---
+
+## 4.2 Fichas de Ejecución Formal
+
+### RUN01 — Recorrido Crítico RC1: Realizar Pedido y Pago (P01)
+- **Criterio evaluado:** CA08
+- **Fecha y Hora:** 2026-11-30 12:45:00 -03:00
+- **Ejecutor:** Alejandro Narváez
+- **Entorno:** Windows 10, Google Chrome v131 (1366×768)
+- **Precondiciones:** Estado Inicial Controlado (EIC), `Hummus Especial` stock=50, 0 pedidos en `dbOrders`.
+- **Procedimiento:**
+  1. Login con cuenta `ana`.
+  2. Agregar 2× Hummus Especial al carrito.
+  3. Ir a entrega, seleccionar Retiro, confirmar y pagar.
+  4. Obtener cabecera de correlación `X-Request-ID`.
+- **Resultado Esperado:** HTTP 201, `status="confirmed"`, total = $10.400, stock pasa a 48, 1 registro en `dbPayments`.
+- **Resultado Observado:** HTTP 201 retornado por el API Gateway (`rid=req-run01-ord-01`). Pantalla de confirmación muestra ID #1 por $10.400. `verificar_persistencia.py` confirma: 1 fila en `orders`, 1 fila en `order_items` (cant=2), 1 pago `approved` en `payments`, stock de Hummus reducido a 48.
+- **Estado de la prueba:** **APROBADA**
+- **Evidencias vinculadas:** E03, E04, E07, E08.
+
+---
+
+### RUN02 — Repetición Independiente de RC1 (Repetibilidad exigida por Rúbrica)
+- **Criterio evaluado:** CA08 (Repetibilidad)
+- **Fecha y Hora:** 2026-11-30 12:55:00 -03:00
+- **Ejecutor:** Silenay Sarmiento
+- **Entorno:** Windows 10, Google Chrome v131 (1366×768)
+- **Precondiciones:** Restauración limpia mediante `py scripts/reiniciar_datos_demo.py`. Stock restaurado a 50.
+- **Procedimiento:** Repetición idéntica del flujo RC1 bajo una nueva sesión independiente.
+- **Resultado Esperado:** Comportamiento idéntico: 201, total consistente, nuevo `rid`, persistencia confirmada.
+- **Resultado Observado:** HTTP 201 (`rid=req-run02-ord-02`). Pedido ID #1 generado, stock descontado a 48, pago aprobado registrado.
+- **Estado de la prueba:** **APROBADA**
+- **Conclusión de Repetibilidad:** Se demuestra repetibilidad determinista entre sesiones y operadores distintos.
+
+---
+
+### RUN03 — RC1 Escenarios Negativos y Límites (P02, P03, P04)
+- **Criterios evaluados:** CA09, CA10, CA11
+- **Fecha y Hora:** 2026-11-30 13:05:00 -03:00
+- **Ejecutor:** Alejandro Narváez
+- **P02 (Stock insuficiente):** Pedido de 51 unidades responde HTTP 409 con detalle `"Stock insuficiente"`. Base de datos sin cambios (stock permanece en 50). -> **APROBADA** (Evidencia E09).
+- **P03 (Sin sesión y validación):** Petición anónima responde HTTP 401; delivery con dirección vacía responde HTTP 400. Base de datos sin cambios. -> **APROBADA** (Evidencia E10).
+- **P04 (Idempotencia):** Envío duplicado con la misma `X-Idempotency-Key` responde con el pedido ya creado sin duplicar cobro ni reducir stock adicional. -> **APROBADA** (Evidencia E11).
+
+---
+
+### RUN04 — RC1 Recuperación ante Fallo de Pasarela de Pagos (P05)
+- **Criterio evaluado:** CA12
+- **Fecha y Hora:** 2026-11-30 13:15:00 -03:00
+- **Ejecutor:** Silenay Sarmiento
+- **Precondiciones:** Microservicio Payments (:9004) detenido intencionalmente.
+- **Procedimiento:** Enviar pedido válido de 1× Hummus Especial.
+- **Resultado Observado:** Orders detecta la indisponibilidad de Payments; no declara el pedido como pagado. El pedido se persiste con `status="pending"`. La tabla `dbPayments.payments` registra 0 filas. El stock permanece reservado.
+- **Estado de la prueba:** **APROBADA** (Evidencia E12).
+- **Límite de validez documentado:** No existe servicio de reintento automático en segundo plano; requiere intervención administrativa o reintento de pago.
+
+---
+
+### RUN05 — Recorrido Crítico RC2: Agregación GraphQL (P06, P07, P08, P09)
+- **Criterios evaluados:** CA17, CA18, CA19, CA20
+- **Fecha y Hora:** 2026-11-30 13:25:00 -03:00
+- **Ejecutor:** Silenay Sarmiento
+- **P06 (Éxito agregación titular):** Consulta `resumenPedido` devuelve datos sincronizados de Orders (totales), Inventory (categoría/foto) y Clients (perfil de Ana). -> **APROBADA** (Evidencias E05, E07).
+- **P07 (Acceso ajeno denegado):** Usuario `silenay` consultando pedido de `ana` recibe `data: null` y error de autorización sin filtrar datos personales. Admin sí puede visualizarlo. -> **APROBADA** (Evidencia E15).
+- **P08 (Límite de profundidad):** Consulta con profundidad 7 es interceptada por el middleware de seguridad y rechazada con HTTP 400 antes de ejecutar resolvers. -> **APROBADA** (Evidencia E13).
+- **P09 (Falla parcial Inventory/Clients):** Con Inventory desconectado, `resumenPedido` retorna HTTP 200 con los datos base y el campo `avisoParcial` informando la falta temporal del catálogo. -> **APROBADA** (Evidencia E14).
+
+---
+
+### RUN06 — Recorrido Crítico RC3: Consulta de Pedidos y RBAC (P10, P11, P12, P13)
+- **Criterios evaluados:** CA13, CA14, CA15, CA16
+- **Fecha y Hora:** 2026-11-30 13:35:00 -03:00
+- **Ejecutor:** Alejandro Narváez
+- **P10 (Consulta propia y persistencia de sesión):** `ana` visualiza sus pedidos en `/site/mis-pedidos.html`; persisten tras recargar y reabrir sesión. -> **APROBADA** (Evidencia E06).
+- **P11 (IDOR en REST):** `silenay` ejecutando `GET /api/orders/{id_ana}` recibe HTTP 403 Forbidden. -> **APROBADA** (Evidencia E15).
+- **P12 (Sesión revocada y logout):** Tras `POST /auth/logout`, reutilizar la cookie previa genera HTTP 401 inmediato. -> **APROBADA**.
+- **P13 (Permisos por Rol):** Usuario regular `ana` intentando `PATCH /api/orders/1/status` recibe HTTP 403. Administrador ejecutando transición válida recibe HTTP 200. -> **APROBADA** (Evidencia E16).
+
+---
+
+### RUN07 — Validación Responsiva Multi-dispositivo (P27)
+- **Criterio evaluado:** CA30
+- **Fecha y Hora:** 2026-11-30 13:45:00 -03:00
+- **Ejecutores:** Alejandro Narváez y Silenay Sarmiento
+- **Viewports probados:**
+  - Escritorio: 1366×768 (Chrome estándar)
+  - Móvil: 390×844 (Chrome DevTools Mobile Emulation, iPhone 12/13/14 format)
+- **Verificaciones Responsivas:**
+  - [x] Barra de navegación y menú hamburguesa colapsable y desplegable con pulsación táctil.
+  - [x] Ausencia de scroll o desbordamiento horizontal en catálogo, carrito, entrega y confirmación.
+  - [x] Botones de incremento/decremento (`+` / `-`) y botón de pago con área táctil accesible (> 44px).
+  - [x] Mensajes de error y validación completamente visibles en pantalla móvil.
+  - [x] Mismo backend REST/GraphQL consumido y mismas respuestas registradas en ambos viewports.
+- **Estado de la prueba:** **APROBADA** (Evidencia E20).

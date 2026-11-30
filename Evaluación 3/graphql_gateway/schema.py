@@ -176,9 +176,13 @@ class Query:
                         telefono=c["telefono"],
                         direccion_frecuente=c["direccion_frecuente"],
                     )
+                else:
+                    msg = "Datos de cliente no disponibles temporalmente."
+                    aviso_parcial = f"{aviso_parcial} {msg}" if aviso_parcial else msg
         except Exception:
-            # Fallo controlado: no impide entregar el resumen del pedido
-            pass
+            # Fallo controlado: no impide entregar el resumen del pedido pero advierte parcialidad
+            msg = "Datos de cliente no disponibles temporalmente."
+            aviso_parcial = f"{aviso_parcial} {msg}" if aviso_parcial else msg
 
         return ResumenPedidoAgregado(
             order_id=pedido_data["id"],
