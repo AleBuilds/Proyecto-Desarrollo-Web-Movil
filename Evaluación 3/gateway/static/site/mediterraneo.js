@@ -8,10 +8,14 @@
     const $$ = (s) => [...document.querySelectorAll(s)];
     const clp = (n) => '$' + new Intl.NumberFormat('es-CL').format(n);
     const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-    let carta = [], usuario = null;
+    let carta = [], usuario = null, errorCarta = false;
 
     const leer = () => { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; } };
-    const guardar = (v) => { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) { /* sin storage */ } badge(); };
+    const guardar = (v) => {
+        try { localStorage.setItem(KEY, JSON.stringify(v.map(({ id, cantidad }) => ({ id, cantidad })))); }
+        catch (e) { /* sin storage */ }
+        badge();
+    };
     const badge = () => $$('.carrito-badge').forEach((b) => { b.textContent = leer().reduce((s, i) => s + i.cantidad, 0); });
     const agregar = (p, n = 1) => {
         const c = leer(), i = c.find((x) => x.id === p.id);
@@ -54,13 +58,20 @@ async function api(url, opts = {}) {
             const cat = new URLSearchParams(location.search).get('categoria') || 'todos';
             $('#filtros').innerHTML = [['todos', 'Todos'], ...Object.entries(CATS)].map(([k, v]) =>
                 `<a class="filtro-pill ${cat === k ? 'activo' : ''}" href="/menu.html${k === 'todos' ? '' : '?categoria=' + k}">${v}</a>`).join('');
+            if (errorCarta) {
+                $('#grilla').innerHTML = '<p class="text-center text-danger">No se pudo cargar el menu. Revisa la conexion e intentalo nuevamente.</p>';
+                return;
+            }
             $('#grilla').innerHTML = carta.filter((p) => cat === 'todos' || p.categoria === cat).map((p) => tarjeta(p, 'col-12 col-md-6 col-lg-4', 'h-230')).join('')
                 || '<p class="text-center text-secondary">No hay platos en esta categoría.</p>';
         },
 
         carrito() {
             sincronizar();
-            const items = leer(), cont = $('#contenedor-items'), btn = $('#btn-continuar');
+            const items = leer().map((i) => {
+                const p = carta.find((x) => x.id === i.id);
+                return p ? { ...p, cantidad: i.cantidad } : null;
+            }).filter(Boolean), cont = $('#contenedor-items'), btn = $('#btn-continuar');
             if (!items.length) {
                 cont.innerHTML = `<div class="card border-0 shadow-sm p-5 rounded-3 text-center bg-white mb-3"><i class="fa fa-shopping-basket text-muted fs-1 mb-3"></i>
                     <h5 class="font-cinzel text-carbon fw-bold mb-2">Tu carrito está vacío</h5><p class="text-secondary small mb-4">Aún no has agregado ningún plato de nuestro menú.</p>
@@ -188,7 +199,7 @@ async function api(url, opts = {}) {
     (async () => {
         badge();
         const [m, s] = await Promise.all([api('/public/menu'), api('/auth/me')]);
-        carta = m.ok ? m.data.products : []; usuario = s.ok ? s.data : null;
+        carta = m.ok ? m.data.products : []; errorCarta = !m.ok; usuario = s.ok ? s.data : null;
         cuenta();
         (PAGINAS[document.body.dataset.page] || (() => {}))();
         badge();

@@ -122,8 +122,10 @@ class Query:
                 r_order = await client.get(f"{ORDERS_URL}/orders/{order_id}", headers=headers_auth)
                 if r_order.status_code == 200:
                     pedido_data = r_order.json()
+                # Mantener indistinguibles los pedidos inexistentes y los ajenos:
+                # GraphQL no debe filtrar la existencia de recursos de otro usuario.
                 elif r_order.status_code == 403:
-                    raise PermissionError("Acceso denegado al pedido de otro usuario")
+                    return None
             except PermissionError:
                 raise
             except Exception:

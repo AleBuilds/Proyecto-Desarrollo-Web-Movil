@@ -1,0 +1,28 @@
+{
+  "generated_at_local": "2026-11-30",
+  "base_commit": "02dd920a4f04da6427c7c92da1989d8ea7c038eb",
+  "tested_code_fingerprint_sha256": "38604c75aed35884fbc9f08f9b6d950ff28a7084a33dff11ed480fc9d5589423",
+  "fingerprint_files": {
+    "graphql_gateway/schema.py": "745f54db31c9c960bb7b015a80e7a049169edb79a5035a6ea59b104c19c56026",
+    "tests/test_graphql_aggregation.py": "dfc3b325bc30c1489f324d45c690c96ae2fb7ddea710cb769d667b1e16be36ee",
+    "gateway/static/site/mediterraneo.js": "06d5e145050b71e1fce20396a033641f8282b2be2df9e0b1ad1da759cf2f682f"
+  },
+  "runtime": "Python 3.14.7; Windows; pytest",
+  "RUN13_P07": {
+    "status": "1 passed",
+    "test": "test_resumen_de_pedido_ajeno_no_filtra_datos",
+    "scope": "GraphQL resolver unit/integration test using in-process FastAPI clients; compares response for foreign order with unknown order; admin access remains covered by same test",
+    "evidence_file": "RUN13-P07-privacidad.txt"
+  },
+  "RUN14_P26": {
+    "status": "42 passed, 12 skipped",
+    "warnings": 14,
+    "scope": "repository tests suite; 12 real-service E2E tests skipped because the real gateway was not running",
+    "evidence_file": "RUN14-P26-suite.txt"
+  },
+  "limits": [
+    "P07 was verified through in-process service tests, not a live multi-service stack.",
+    "P26 skips 12 live E2E cases.",
+    "Fingerprint describes current working tree files; these edits are not part of base commit."
+  ]
+}

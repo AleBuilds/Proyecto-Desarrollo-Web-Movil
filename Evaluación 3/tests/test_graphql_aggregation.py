@@ -74,8 +74,12 @@ def test_resumen_de_pedido_ajeno_no_filtra_datos():
     oid = _crear_pedido_de_ana()
     query = "query ($id: Int!) { resumenPedido(orderId: $id) { orderId total cliente { email telefono } } }"
     r = client.post("/graphql", json={"query": query, "variables": {"id": oid}}, headers=SILENAY).json()
-    assert r.get("errors")
-    assert r["data"] is None or r["data"]["resumenPedido"] is None
+    desconocido = client.post(
+        "/graphql", json={"query": query, "variables": {"id": 2_000_000_000}}, headers=SILENAY
+    ).json()
+    # La respuesta debe ser idéntica para no revelar si el pedido ajeno existe.
+    assert r == desconocido
+    assert r["data"]["resumenPedido"] is None
     assert "ana@" not in str(r) and "912345678" not in str(r)
     # El administrador sí puede verlo (autorización por rol, verificada en orders)
     ok = client.post("/graphql", json={"query": query, "variables": {"id": oid}}, headers=ADMIN).json()

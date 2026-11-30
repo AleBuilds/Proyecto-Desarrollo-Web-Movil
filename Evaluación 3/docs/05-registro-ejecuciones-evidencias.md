@@ -131,3 +131,16 @@
 Las fichas RUN01-RUN07 cubren P01-P13 y P27. P14-P25 no tienen ficha RUN en este expediente; se marcan como **No ejecutada** a efectos de entrega porque no hay constancia verificable aquí. Esto no afirma que el equipo nunca las haya realizado. P26 se reporta como 42 pruebas aprobadas en Etapa 3 y E19, pero no tiene RUN propio, hash asociado ni salida completa adjunta; queda **Parcial**.
 
 El checkout revisado es `025caa6a9012c1e789890106dbcdf547cd734307`. Los RUN no registran el hash utilizado, por lo que no se afirma que todos se ejecutaran sobre este commit.
+
+
+### RUN13 - P07 GraphQL: privacidad de pedidos ajenos
+- Fecha: 2026-11-30. Entorno: Windows, Python 3.14.7, pytest; prueba con clientes FastAPI en proceso.
+- Cambio probado: GraphQL responde `resumenPedido: null` de forma indistinguible para pedido ajeno e ID inexistente; se conserva la autorización administrativa.
+- Resultado: **1 pasada** (`test_resumen_de_pedido_ajeno_no_filtra_datos`). Evidencia E21: `docs/evidencias/RUN13-P07-privacidad.txt`.
+- Alcance: no equivale a repetir la prueba contra el stack desplegado completo.
+
+### RUN14 - P26 Suite automatizada
+- Fecha: 2026-11-30. Entorno: Windows, Python 3.14.7, pytest.
+- Resultado: **42 passed, 12 skipped**. Las 12 omitidas requieren Gateway real en ejecución; por ello no se presentan como aprobadas.
+- Evidencia E22: `docs/evidencias/RUN14-P26-suite.txt`; resumen y huella SHA-256 del código probado: `docs/evidencias/RUN13-RUN14-resumen.json`.
+- Base: `02dd920a4f04da6427c7c92da1989d8ea7c038eb`. Los cambios locales probados todavía no están en ese commit.
