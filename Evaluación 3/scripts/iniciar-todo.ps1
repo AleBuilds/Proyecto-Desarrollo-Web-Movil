@@ -34,6 +34,13 @@ $env:PUERTOS_ALTERNATIVOS = (($P.Values + 50051) -join ',')
 
 function Iniciar-Servicio($titulo, $carpeta, $comando) {
     Write-Host "[Iniciando] $titulo..." -ForegroundColor Yellow
+    # Si LOG_DIR está definido (lo hace scripts\ejecutar-run.ps1) la salida también se guarda en <LOG_DIR>\<servicio>.log,
+    # para poder adjuntar logs filtrados por rid como evidencia sin depender de capturas de ventana.
+    if ($env:LOG_DIR) {
+        $nombreLog = ($titulo -replace '[^A-Za-z0-9]+', '_').Trim('_')
+        New-Item -ItemType Directory -Force -Path $env:LOG_DIR | Out-Null
+        $comando = "$comando *>&1 | ForEach-Object { `"`$_`" } | Tee-Object -FilePath '$($env:LOG_DIR)\$nombreLog.log'"
+    }
     $script = "`$Host.UI.RawUI.WindowTitle = '$titulo'; Set-Location '$carpeta'; $comando"
     $bytes = [Text.Encoding]::Unicode.GetBytes($script)
     $encoded = [Convert]::ToBase64String($bytes)

@@ -1,6 +1,6 @@
 # Etapa 2 — Criterios de aceptación y protocolo de pruebas (Evaluación 3)
 
-**Caso 22 «El Mediterráneo»** · **Protocolo v1.2** · Redactado: 2026-11-29 · Línea base: commit `e3935e4` (ver `01-linea-base-y-alcance.md`)
+**Caso 22 «El Mediterráneo»** · **Protocolo v1.3** · Redactado: 2026-11-29 · Línea base: commit `e3935e4` (ver `01-linea-base-y-alcance.md`)
 
 > **Regla de oro:** estos criterios se fijan **antes** de ejecutar. Si después de una ejecución hay que cambiar un criterio, se registra en la §2.8 (control de cambios) con su motivo y las pruebas que deben repetirse. **No** se borra un criterio para convertir un fallo en aprobación.
 > Cadena de cada afirmación: `Requisito → CA → Prueba (P) → Ejecución (RUN) → Evidencia (E) → Conclusión`.
@@ -244,5 +244,6 @@ Marcar por viewport (anotar dimensiones y navegador) — escritorio 1366×768 ·
 | v1.0 | 2026-11-29 | Silenay Sarmiento | Versión inicial (CA01–CA30, P01–P27) | — | — |
 | v1.1 | 2026-11-30 | Alejandro Narváez | Revisión cruzada aprobada. Incorporación de suite E2E real y control de fallo parcial Clients en GraphQL | Etapa 2, paso 6 | P06–P09 |
 | v1.2 | 2026-11-30 | Alejandro Narváez | Se incorpora estado Parcial para ejecuciones incompletas/evidencia insuficiente; no cambia los criterios | Auditoría de trazabilidad del expediente | Completar P05, P07, P09, P12, P13 y registrar P14-P26 |
+| v1.3 | 2026-11-30 | Revisión de código y trazabilidad | **No cambia ningún criterio CA.** Aclara: P02 usa un plato con `stock=3` (el contrato limita cada ítem a 20 u., 422); PUT/DELETE sobre pedidos devuelven 403/404/405 (RBAC); P12-expirada con `SESSION_TTL=3` (entorno declarado); P14/P15/P18/P27 son manuales (`09-protocolo-manual-navegador.md`); resultado oficial solo vía `scripts\ejecutar-run.ps1` | Hallazgos INC-04…INC-08 | Todas las de `tests/e2e_real` |
 
 **Pendiente de la etapa:** que la **otra persona del equipo ejecute las instrucciones de al menos un recorrido** (RC1) sin ayuda, y anote si un criterio le resultó ambiguo. Cualquier ajuste se registra arriba.

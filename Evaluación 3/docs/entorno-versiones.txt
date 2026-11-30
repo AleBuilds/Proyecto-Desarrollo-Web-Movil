@@ -1,6 +1,8 @@
 # Entorno y versiones de dependencias congeladas (Evaluación 3)
 # Fecha: 2026-11-30
-# Python: 3.12+ (Windows 10 / PowerShell)
+# Python: 3.12.2 (Silenay) y 3.14.7 (Alejandro). Cada RUN anota su versión en ficha-entorno.json;
+# no se mezclan resultados de entornos distintos como una sola muestra.
+# Añadido en la revisión: psutil (control de servicios en los fallos inducidos), ver requirements.txt
 
 fastapi==0.142.2
 uvicorn==0.54.0

@@ -1,4 +1,8 @@
-"""Script para comprobar los fallos inducidos (P05, P09, P12) requeridos en la Evaluación 3.
+"""[OBSOLETO desde 2026-11-30] Reemplazado por tests/e2e_real/test_20_fallos_inducidos.py, que detiene y levanta los
+servicios automáticamente y comprueba los criterios con aserciones. Este script exige intervención manual, solo imprime
+mensajes y no prueba «sin cookie» ni «sesión expirada»; se conserva únicamente como apoyo para la demostración en vivo.
+
+Script para comprobar los fallos inducidos (P05, P09, P12) requeridos en la Evaluación 3.
 
 Uso:
   py scripts\\probar_fallos_inducidos.py p05    (Verifica degradación controlada cuando Payments :9004 está caído)

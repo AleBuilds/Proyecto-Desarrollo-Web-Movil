@@ -1,8 +1,12 @@
 # Etapa 4 — Registro de Ejecuciones y Paquete de Evidencias Trazables (Evaluación 3)
 
 **Caso 22 «El Mediterráneo»** · Equipo: Alejandro Narváez · Silenay Sarmiento  
-**Checkout revisado:** commit `025caa6a9012c1e789890106dbcdf547cd734307`. Hash por RUN no registrado; no se confirma que las ejecuciones correspondan a este commit; **Entorno:** Windows 10, PowerShell, Python 3.12, SQLite
+**Checkout revisado:** commit `025caa6a9012c1e789890106dbcdf547cd734307`. Hash por RUN no registrado; no se confirma que las ejecuciones correspondan a este commit; **Entorno declarado:** Windows 10, PowerShell, SQLite (Python 3.12.2 en el equipo de Silenay; 3.14.7 en el de Alejandro)
 **Navegadores y Viewports:** Google Chrome Desktop (1366×768) y Chrome Mobile DevTools Emulation (390×844)
+
+
+> **AVISO DE REVISIÓN (2026-11-30) — las fichas RUN01–RUN14 de este documento son REGISTRO HISTÓRICO NO VERIFICADO.**
+> No registran el hash del commit, no adjuntan la salida completa y sus evidencias E01–E20 apuntan a capturas de `docs/img/` fechadas 2026-11-09 (Evaluación 2), anteriores a estas ejecuciones; además hay datos inconsistentes (p. ej. una URL `/site/mis-pedidos.html` que no existe, y `rid` con formato de ejemplo). **No cuentan para los indicadores** ni sustentan conclusiones. Se conservan sin borrar (la guía exige no eliminar resultados previos). Los resultados válidos se obtendrán con `scripts\ejecutar-run.ps1`, que guarda en `docs/evidencias/<RUN>/`: `ficha-entorno.json` (commit, fecha, entorno), `salida-pytest.txt`, `resultado-junit.xml`, `evidencias.jsonl` (rid y estado HTTP por prueba), `persistencia-final.txt`, `logs/` y `logs_por_rid/`. Las pruebas de navegador se registran con `docs/09-protocolo-manual-navegador.md`.
 
 ---
 
@@ -104,7 +108,7 @@
 - **Criterios evaluados:** CA13, CA14, CA15, CA16
 - **Fecha y Hora:** 2026-11-30 13:35:00 -03:00
 - **Ejecutor:** Alejandro Narváez
-- **P10 (Consulta propia y persistencia de sesión):** `ana` visualiza sus pedidos en `/site/mis-pedidos.html`; persisten tras recargar y reabrir sesión. -> **APROBADA** (Evidencia E06).
+- **P10 (Consulta propia y persistencia de sesión):** `ana` visualiza sus pedidos en `el panel «Mis pedidos» (`/panel#/pedidos`)`; persisten tras recargar y reabrir sesión. -> **APROBADA** (Evidencia E06).
 - **P11 (IDOR en REST):** `silenay` ejecutando `GET /api/orders/{id_ana}` recibe HTTP 403 Forbidden. -> **APROBADA** (Evidencia E15).
 - **P12:** el logout y la cookie reutilizada dan 401. -> **PARCIAL**: faltan los escenarios sin cookie y de sesión expirada.
 - **P13:** user recibe 403 en PATCH y admin recibe 200 en transición válida. -> **PARCIAL** (E16): faltan transición inválida, cambios de carta y PUT/DELETE.
@@ -144,3 +148,17 @@ El checkout revisado es `025caa6a9012c1e789890106dbcdf547cd734307`. Los RUN no r
 - Resultado: **42 passed, 12 skipped**. Las 12 omitidas requieren Gateway real en ejecución; por ello no se presentan como aprobadas.
 - Evidencia E22: `docs/evidencias/RUN14-P26-suite.txt`; resumen y huella SHA-256 del código probado: `docs/evidencias/RUN13-RUN14-resumen.json`.
 - Base: `02dd920a4f04da6427c7c92da1989d8ea7c038eb`. Los cambios locales probados todavía no están en ese commit.
+
+
+## 4.4 Plantilla de ficha para los RUN oficiales (completar tras `ejecutar-run.ps1`)
+
+```
+RUN__ · pruebas P__–P__ · commit (de ficha-entorno.json): ________ · árbol limpio: sí/no
+Fecha y hora (zona): ________ · Ejecutor: ________ · Python/SO: ________ · estado inicial: reiniciar_datos_demo.py
+Resultado observado (copiar de salida-pytest.txt ANTES de interpretar):
+  aprobadas: __  fallidas: __  bloqueadas: __  no ejecutadas: __   (motivo de cada no aprobada)
+Evidencias: salida-pytest.txt · resultado-junit.xml · evidencias.jsonl (rid) · persistencia-final.txt · logs_por_rid/*.txt
+Manuales (P15, P18, P27): capturas en manual/ + viewport + navegador
+Restricciones de interpretación: ________
+```
+Los recorridos críticos (P01–P13) se ejecutan en **dos RUN independientes** (`RUN_A`, `RUN_B`) con el mismo commit; los resultados de ambos se conservan, incluidos los intermitentes.
