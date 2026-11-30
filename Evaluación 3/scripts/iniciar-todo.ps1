@@ -39,7 +39,7 @@ function Iniciar-Servicio($titulo, $carpeta, $comando) {
     if ($env:LOG_DIR) {
         $nombreLog = ($titulo -replace '[^A-Za-z0-9]+', '_').Trim('_')
         New-Item -ItemType Directory -Force -Path $env:LOG_DIR | Out-Null
-        $comando = "$comando *>&1 | ForEach-Object { `"`$_`" } | Tee-Object -FilePath '$($env:LOG_DIR)\$nombreLog.log'"
+        $comando = "[Console]::OutputEncoding = [Text.Encoding]::UTF8; `$env:PYTHONIOENCODING = 'utf-8'; $comando *>&1 | ForEach-Object { `"`$_`" } | Tee-Object -FilePath '$($env:LOG_DIR)\$nombreLog.log'"
     }
     $script = "`$Host.UI.RawUI.WindowTitle = '$titulo'; Set-Location '$carpeta'; $comando"
     $bytes = [Text.Encoding]::Unicode.GetBytes($script)

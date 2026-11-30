@@ -1,4 +1,4 @@
-# Ejecuta UN RUN formal de la validación (Evaluación 3) y deja un paquete de evidencias trazable.
+﻿# Ejecuta UN RUN formal de la validación (Evaluación 3) y deja un paquete de evidencias trazable.
 #
 # Uso:   powershell -ExecutionPolicy Bypass -File scripts\ejecutar-run.ps1 -Run RUN15
 #
@@ -22,7 +22,12 @@ Set-Location $raiz
 $py = $global:PY
 
 $dir = Join-Path $raiz "docs\evidencias\$Run"
-if (Test-Path $dir) { throw "La carpeta $dir ya existe: use otro identificador de RUN (no se sobrescriben resultados previos)." }
+if ((Test-Path $dir) -and -not (Test-Path "$dir\salida-pytest.txt")) {
+    # Intento anterior abortado antes de ejecutar las pruebas: no hay resultados que conservar.
+    Write-Host "Se elimina la carpeta de un intento abortado de $Run (sin resultados)." -ForegroundColor Yellow
+    Remove-Item $dir -Recurse -Force
+}
+if (Test-Path $dir) { throw "La carpeta $dir ya existe con resultados: use otro identificador de RUN (no se sobrescriben resultados previos)." }
 New-Item -ItemType Directory -Force -Path "$dir\logs" | Out-Null
 
 # 1. Versión
@@ -46,7 +51,7 @@ $ficha | ConvertTo-Json | Set-Content "$dir\ficha-entorno.json" -Encoding utf8
 & (Join-Path $PSScriptRoot "detener-todo.ps1") | Out-Null
 & $py "$raiz\scripts\reiniciar_datos_demo.py"
 $env:LOG_DIR = "$dir\logs"
-Start-Process powershell -ArgumentList "-ExecutionPolicy", "Bypass", "-File", "$raiz\scripts\iniciar-todo.ps1" -WindowStyle Minimized
+Start-Process powershell -ArgumentList "-ExecutionPolicy", "Bypass", "-File", "`"$raiz\scripts\iniciar-todo.ps1`"" -WindowStyle Minimized   # comillas: la ruta contiene espacios
 $ok = $false
 for ($i = 0; $i -lt 60; $i++) {
     Start-Sleep -Seconds 2

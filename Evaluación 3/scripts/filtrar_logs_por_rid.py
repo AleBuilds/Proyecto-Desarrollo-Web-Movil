@@ -5,6 +5,7 @@ Entrada : <dir>/evidencias.jsonl (rid + prueba)  y  <dir>/logs/*.log (salida de 
 Salida  : <dir>/logs_por_rid/<prueba>_<rid>.txt  (una por rid) y un resumen en consola.
 Nunca copia líneas que parezcan cookies, tokens o contraseñas (se enmascaran).
 """
+import codecs
 import json
 import re
 import sys
@@ -13,9 +14,19 @@ from pathlib import Path
 MASCARA = re.compile(r"(?i)(cookie|set-cookie|session_token|token|password|secret|secreto)\s*[=:]\s*\S+")
 
 
+def _leer(ruta: Path) -> list[str]:
+    """Los logs que guarda PowerShell (Tee-Object) están en UTF-16; los de los servicios levantados por las pruebas, en UTF-8."""
+    datos = ruta.read_bytes()
+    if datos[:2] in (codecs.BOM_UTF16_LE, codecs.BOM_UTF16_BE) or (len(datos) > 1 and datos[1] == 0):
+        texto = datos.decode("utf-16", errors="replace")
+    else:
+        texto = datos.decode("utf-8", errors="replace")
+    return texto.splitlines()
+
+
 def main(carpeta: Path) -> int:
     registros = [json.loads(l) for l in (carpeta / "evidencias.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
-    logs = {p.name: p.read_text(encoding="utf-8", errors="replace").splitlines() for p in (carpeta / "logs").glob("*.log")}
+    logs = {p.name: _leer(p) for p in sorted((carpeta / "logs").glob("*.log")) + sorted(carpeta.glob("servicio_*.log"))}
     salida = carpeta / "logs_por_rid"
     salida.mkdir(exist_ok=True)
     vistos = set()
