@@ -275,17 +275,3 @@ Generadas el 2026-11-30 19:10 -03:00 con `scripts/capturas_e3.py` (Chrome 158 au
 | C10–C14, C10b | Móvil: menú, hamburguesa, carrito, entrega, confirmación, mis pedidos | P27 | `C1*-movil-*.png` |
 | P27-escritorio-* | Escritorio 1366×768 | P27 | `P27-escritorio-*.png` |
 
----
-
-## 12. Entregables y control final
-
-| Entregable (guía, Etapa 7) | Dónde está |
-|---|---|
-| 1. Aplicación integrada y despliegue reproducible | Esta carpeta; `scripts/`, `requirements.txt`, `.env.example`, `docker-compose.yml` (no ejecutado) |
-| 2. Informe | Este `README.md` + `docs/01`…`docs/08` |
-| 3. Matriz de trazabilidad | `docs/03-matriz-trazabilidad.csv` |
-| 4. Paquete de evidencias | `docs/evidencias/RUN_A/`, `RUN_B/`, `RUN_P26/`, `CAPTURAS_A/` |
-| 5. Pruebas y reproducción | `tests/e2e_real/`, `scripts/ejecutar-run.ps1`, `docs/09-protocolo-manual-navegador.md`, restauración con `reiniciar_datos_demo.py` |
-| 6. Bitácora y contribuciones | `docs/04`, `docs/06`, `docs/08`, `git log` |
-
-**Control final del equipo:** ☐ ¿Se inicia con las instrucciones? ☐ ¿Los servicios propios operan realmente? ☐ ¿Cada conclusión tiene pruebas y evidencias localizables? ☐ ¿Se conservaron fallos y limitaciones? ☐ ¿La matriz cubre todos los requisitos? ☐ ¿Las capturas y logs están libres de credenciales? ☐ ¿Los resultados corresponden al commit declarado?
