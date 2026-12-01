@@ -7,7 +7,7 @@
 | **Integrantes** | Alejandro Narváez · Silenay Sarmiento |
 | **Producto evaluado** | Aplicación integrada (frontend v2.4 + API Gateway, Auth, Inventory, Orders, Clients, Payments, GraphQL y gRPC) **y** expediente verificable de su validación |
 | **Versión evaluada** | Commit del RUN oficial: `0252a6c2da30f317cb83e5b4221d40adb8af6ee2` (línea base: `e3935e4`) |
-| **Fecha de entrega** | `⏳ por comunicar por el docente` |
+| **Fecha de entrega** | `30 de noviembre de 2026` |
 
 > **Cómo leer este informe.** Cada afirmación sigue la cadena *requisito → criterio → prueba → ejecución → evidencia → conclusión*. Todos los resultados salen de los RUN oficiales del commit `0252a6c` (fichas y evidencias en `docs/05` y `docs/evidencias/`). Las fichas históricas RUN01–RUN14 no cuentan.
 
