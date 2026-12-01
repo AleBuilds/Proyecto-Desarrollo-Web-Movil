@@ -1,0 +1,11 @@
+﻿{
+    "run":  "RUN_B",
+    "fecha_hora":  "2026-11-30 18:53:41 -03:00",
+    "ejecutor":  "silel",
+    "commit":  "0252a6c2da30f317cb83e5b4221d40adb8af6ee2",
+    "cambios_sin_confirmar":  false,
+    "python":  "Python 3.12.2",
+    "sistema":  "Microsoft Windows NT 10.0.19045.0",
+    "estado_inicial":  "reiniciar_datos_demo.py (EIC)",
+    "nota_secretos":  "no se guarda .env, cookies ni contrasenas"
+}

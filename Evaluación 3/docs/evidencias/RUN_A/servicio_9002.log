@@ -1,0 +1,11 @@
+INFO:     Started server process [2352]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:9002 (Press CTRL+C to quit)
+INFO:     127.0.0.1:59175 - "GET /health HTTP/1.1" 200 OK
+2026-11-30 18:50:02,241 INFO [orders] rid=None secreto interno VERIFICADO GET /orders/13
+2026-11-30 18:50:02,241 INFO [orders] rid=None identidad recibida del gateway user=ana roles=['user']
+INFO:     127.0.0.1:59178 - "GET /orders/13 HTTP/1.1" 200 OK
+2026-11-30 18:50:11,505 INFO [orders] rid=b816940efd434d88b2a8b2af627ab1fa secreto interno VERIFICADO GET /orders
+2026-11-30 18:50:11,505 INFO [orders] rid=b816940efd434d88b2a8b2af627ab1fa identidad recibida del gateway user=ana roles=['user']
+INFO:     127.0.0.1:59190 - "GET /orders HTTP/1.1" 200 OK

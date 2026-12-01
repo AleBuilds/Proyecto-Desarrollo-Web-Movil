@@ -1,0 +1,35 @@
+﻿
+=== dbOrders.orders (·ltimos 5 pedidos)
+  id=13 | username=ana | metodo=retiro | subtotal=5200 | envio=0 | total=5200 | status=confirmed | created_at=2026-11-30 21:57:44
+  id=12 | username=ana | metodo=retiro | subtotal=5200 | envio=0 | total=5200 | status=confirmed | created_at=2026-11-30 21:57:28
+  id=11 | username=ana | metodo=retiro | subtotal=5200 | envio=0 | total=5200 | status=confirmed | created_at=2026-11-30 21:57:13
+  id=10 | username=ana | metodo=retiro | subtotal=5200 | envio=0 | total=5200 | status=cancelled | created_at=2026-11-30 21:57:00
+  id=9 | username=ana | metodo=retiro | subtotal=10400 | envio=0 | total=10400 | status=cancelled | created_at=2026-11-30 21:56:32
+
+=== dbOrders.order_items (Ýtems de los ·ltimos 5 pedidos)
+  order_id=13 | product_id=1 | nombre=Hummus Especial | precio=5200 | cantidad=1
+  order_id=12 | product_id=1 | nombre=Hummus Especial | precio=5200 | cantidad=1
+  order_id=11 | product_id=1 | nombre=Hummus Especial | precio=5200 | cantidad=1
+  order_id=10 | product_id=1 | nombre=Hummus Especial | precio=5200 | cantidad=1
+  order_id=9 | product_id=1 | nombre=Hummus Especial | precio=5200 | cantidad=2
+
+=== dbPayments.payments (·ltimos 5 pagos)
+  id=12 | order_id=13 | monto=5200 | metodo_pago=webpay | estado=approved | transaccion_proveedor_id=TX-MED-13-52EF4C0B
+  id=11 | order_id=12 | monto=5200 | metodo_pago=webpay | estado=approved | transaccion_proveedor_id=TX-MED-12-1D312195
+  id=10 | order_id=11 | monto=5200 | metodo_pago=webpay | estado=approved | transaccion_proveedor_id=TX-MED-11-217811D9
+  id=9 | order_id=9 | monto=10400 | metodo_pago=webpay | estado=approved | transaccion_proveedor_id=TX-MED-9-101B647C
+  id=8 | order_id=8 | monto=5200 | metodo_pago=webpay | estado=approved | transaccion_proveedor_id=TX-MED-8-D8E50740
+
+=== dbInventory.products (stock actual, primeros 5)
+  id=1 | nombre=Hummus Especial | precio=5200 | stock=38
+  id=2 | nombre=Falafel Wrap | precio=4900 | stock=45
+  id=3 | nombre=Shawarma Pollo | precio=6500 | stock=40
+  id=4 | nombre=Brochetas de Cordero Premium | precio=14500 | stock=30
+  id=5 | nombre=Pescado del DÝa | precio=12000 | stock=25
+
+=== dbClients.contact_messages (·ltimos mensajes de contacto)
+  id=12 | nombre=Visitante RL | email=rl@example.test | mensaje=mensaje rate limit 4f4725 | created_at=2026-11-30 21:59:15
+  id=11 | nombre=Visitante RL | email=rl@example.test | mensaje=mensaje rate limit fbe250 | created_at=2026-11-30 21:59:15
+  id=10 | nombre=Visitante RL | email=rl@example.test | mensaje=mensaje rate limit 7eeebb | created_at=2026-11-30 21:59:14
+  id=9 | nombre=Visitante RL | email=rl@example.test | mensaje=mensaje rate limit f28289 | created_at=2026-11-30 21:59:13
+  id=8 | nombre=Visitante RL | email=rl@example.test | mensaje=mensaje rate limit 4997ab | created_at=2026-11-30 21:59:13

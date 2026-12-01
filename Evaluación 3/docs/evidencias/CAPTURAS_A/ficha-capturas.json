@@ -1,0 +1,409 @@
+{
+  "capturas": [
+    {
+      "archivo": "P27-escritorio-menu.png",
+      "descripcion": "Menú (escritorio 1366x768)",
+      "prueba": "P27",
+      "hora": "2026-11-30T19:09:01-03:00"
+    },
+    {
+      "archivo": "P27-escritorio-carrito.png",
+      "descripcion": "Carrito (escritorio 1366x768)",
+      "prueba": "P27",
+      "hora": "2026-11-30T19:09:06-03:00"
+    },
+    {
+      "archivo": "P27-escritorio-entrega.png",
+      "descripcion": "Entrega (escritorio 1366x768)",
+      "prueba": "P27",
+      "hora": "2026-11-30T19:09:08-03:00"
+    },
+    {
+      "archivo": "P27-escritorio-confirmacion.png",
+      "descripcion": "Confirmación con resumen GraphQL (escritorio 1366x768)",
+      "prueba": "P27/P06",
+      "hora": "2026-11-30T19:09:20-03:00"
+    },
+    {
+      "archivo": "C02-confirmacion-graphql.png",
+      "descripcion": "Confirmación con recuadro de resumen GraphQL",
+      "prueba": "P06",
+      "hora": "2026-11-30T19:09:20-03:00"
+    },
+    {
+      "archivo": "C03-mis-pedidos.png",
+      "descripcion": "Mis pedidos de ana",
+      "prueba": "P10",
+      "hora": "2026-11-30T19:09:24-03:00"
+    },
+    {
+      "archivo": "P27-escritorio-mis-pedidos.png",
+      "descripcion": "Mis pedidos (escritorio 1366x768)",
+      "prueba": "P27",
+      "hora": "2026-11-30T19:09:24-03:00"
+    },
+    {
+      "archivo": "C05-sin-permiso.png",
+      "descripcion": "Panel de administración visto con una cuenta user",
+      "prueba": "P13",
+      "hora": "2026-11-30T19:09:25-03:00"
+    },
+    {
+      "archivo": "C09-sesion-expirada.png",
+      "descripcion": "Mis pedidos con la sesión cerrada: pide ingresar",
+      "prueba": "P12",
+      "hora": "2026-11-30T19:09:33-03:00"
+    },
+    {
+      "archivo": "C06a-filtro-hummus.png",
+      "descripcion": "Menú filtrado por la categoría Hummus",
+      "prueba": "P14",
+      "hora": "2026-11-30T19:09:38-03:00"
+    },
+    {
+      "archivo": "C06b-estado-vacio.png",
+      "descripcion": "Categoría sin platos: estado vacío",
+      "prueba": "P14",
+      "hora": "2026-11-30T19:09:40-03:00"
+    },
+    {
+      "archivo": "C07a-menu-error-comunicacion.png",
+      "descripcion": "Menú con la petición /public/menu bloqueada: mensaje de error",
+      "prueba": "P15",
+      "hora": "2026-11-30T19:09:42-03:00"
+    },
+    {
+      "archivo": "C07b-menu-recuperado.png",
+      "descripcion": "Menú tras quitar el bloqueo: vuelve a mostrarse",
+      "prueba": "P15",
+      "hora": "2026-11-30T19:09:43-03:00"
+    },
+    {
+      "archivo": "C10-movil-menu.png",
+      "descripcion": "Menú (movil 390x844)",
+      "prueba": "P27",
+      "hora": "2026-11-30T19:09:49-03:00"
+    },
+    {
+      "archivo": "C10b-movil-menu-hamburguesa.png",
+      "descripcion": "Menú de navegación desplegado (móvil)",
+      "prueba": "P27",
+      "hora": "2026-11-30T19:09:50-03:00"
+    },
+    {
+      "archivo": "C11-movil-carrito.png",
+      "descripcion": "Carrito (movil 390x844)",
+      "prueba": "P27",
+      "hora": "2026-11-30T19:09:55-03:00"
+    },
+    {
+      "archivo": "C12-movil-entrega.png",
+      "descripcion": "Entrega (movil 390x844)",
+      "prueba": "P27",
+      "hora": "2026-11-30T19:09:57-03:00"
+    },
+    {
+      "archivo": "C13-movil-confirmacion.png",
+      "descripcion": "Confirmación con resumen GraphQL (movil 390x844)",
+      "prueba": "P27/P06",
+      "hora": "2026-11-30T19:10:08-03:00"
+    },
+    {
+      "archivo": "C14-movil-mis-pedidos.png",
+      "descripcion": "Mis pedidos (movil 390x844)",
+      "prueba": "P27",
+      "hora": "2026-11-30T19:10:11-03:00"
+    }
+  ],
+  "p27": {
+    "escritorio 1366x768": {
+      "menu": {
+        "ancho_documento": 1366,
+        "ancho_ventana": 1366,
+        "desborda": false
+      },
+      "botones_menu": [
+        {
+          "texto": "Agregar",
+          "ancho": 114,
+          "alto": 33
+        },
+        {
+          "texto": "Agregar",
+          "ancho": 114,
+          "alto": 33
+        },
+        {
+          "texto": "Agregar",
+          "ancho": 114,
+          "alto": 33
+        },
+        {
+          "texto": "Agregar",
+          "ancho": 114,
+          "alto": 33
+        },
+        {
+          "texto": "Agregar",
+          "ancho": 114,
+          "alto": 33
+        },
+        {
+          "texto": "Agregar",
+          "ancho": 114,
+          "alto": 33
+        }
+      ],
+      "carrito": {
+        "ancho_documento": 1366,
+        "ancho_ventana": 1366,
+        "desborda": false
+      },
+      "botones_carrito": [
+        {
+          "texto": "-",
+          "ancho": 23,
+          "alto": 31
+        },
+        {
+          "texto": "+",
+          "ancho": 26,
+          "alto": 31
+        },
+        {
+          "texto": "",
+          "ancho": 24,
+          "alto": 32
+        },
+        {
+          "texto": "Continuar a la Entrega",
+          "ancho": 308,
+          "alto": 60
+        }
+      ],
+      "entrega": {
+        "ancho_documento": 1366,
+        "ancho_ventana": 1366,
+        "desborda": false
+      },
+      "botones_entrega": [
+        {
+          "texto": "Confirmar Pedido y Pag",
+          "ancho": 402,
+          "alto": 60
+        }
+      ],
+      "confirmacion": {
+        "ancho_documento": 1366,
+        "ancho_ventana": 1366,
+        "desborda": false
+      },
+      "pedido": {
+        "id": 1,
+        "status": "confirmed",
+        "total": 10400,
+        "http": 201
+      },
+      "x_request_id": "d175ac4b095344f8a98efafe1e18b37b",
+      "carrito_localstorage_antes_de_confirmar": "[{\"id\":1,\"cantidad\":2}]",
+      "mis_pedidos": {
+        "ancho_documento": 1366,
+        "ancho_ventana": 1366,
+        "desborda": false
+      }
+    },
+    "movil 390x844": {
+      "menu": {
+        "ancho_documento": 390,
+        "ancho_ventana": 390,
+        "desborda": false
+      },
+      "botones_menu": [
+        {
+          "texto": "Agregar",
+          "ancho": 114,
+          "alto": 33
+        },
+        {
+          "texto": "Agregar",
+          "ancho": 114,
+          "alto": 33
+        },
+        {
+          "texto": "Agregar",
+          "ancho": 114,
+          "alto": 33
+        },
+        {
+          "texto": "Agregar",
+          "ancho": 114,
+          "alto": 33
+        },
+        {
+          "texto": "Agregar",
+          "ancho": 114,
+          "alto": 33
+        },
+        {
+          "texto": "Agregar",
+          "ancho": 114,
+          "alto": 33
+        }
+      ],
+      "carrito": {
+        "ancho_documento": 390,
+        "ancho_ventana": 390,
+        "desborda": false
+      },
+      "botones_carrito": [
+        {
+          "texto": "-",
+          "ancho": 23,
+          "alto": 31
+        },
+        {
+          "texto": "+",
+          "ancho": 26,
+          "alto": 31
+        },
+        {
+          "texto": "",
+          "ancho": 24,
+          "alto": 32
+        },
+        {
+          "texto": "Continuar a la Entrega",
+          "ancho": 318,
+          "alto": 60
+        }
+      ],
+      "entrega": {
+        "ancho_documento": 390,
+        "ancho_ventana": 390,
+        "desborda": false
+      },
+      "botones_entrega": [
+        {
+          "texto": "Confirmar Pedido y Pag",
+          "ancho": 318,
+          "alto": 84
+        }
+      ],
+      "confirmacion": {
+        "ancho_documento": 390,
+        "ancho_ventana": 390,
+        "desborda": false
+      },
+      "pedido": {
+        "id": 2,
+        "status": "confirmed",
+        "total": 10400,
+        "http": 201
+      },
+      "x_request_id": "bbfb44e4f56348e7ab9fab668d65f761",
+      "carrito_localstorage_antes_de_confirmar": "[{\"id\":1,\"cantidad\":2}]",
+      "mis_pedidos": {
+        "ancho_documento": 390,
+        "ancho_ventana": 390,
+        "desborda": false
+      }
+    }
+  },
+  "observaciones": [
+    {
+      "localStorage_carrito": [
+        {
+          "id": 1,
+          "cantidad": 1
+        },
+        {
+          "id": 2,
+          "cantidad": 2
+        }
+      ],
+      "claves_por_elemento": [
+        "cantidad",
+        "id"
+      ]
+    },
+    {
+      "P18_persiste_tras_recargar": true
+    },
+    {
+      "C04": {
+        "estado": 403,
+        "x_request_id": "2d6baf86eea2478499d14170fd984238",
+        "cuerpo": "{\"detail\":\"Acceso denegado: este pedido pertenece a otro usuario\"}"
+      }
+    },
+    {
+      "P14_filtro_hummus_categorias_mostradas": [
+        "Hummus"
+      ]
+    }
+  ],
+  "navegador": "Chrome 158.0.8127.88 (headless, Playwright)",
+  "generado": "2026-11-30T19:10:12-03:00",
+  "commit": "0252a6c2da30f317cb83e5b4221d40adb8af6ee2",
+  "metodo": "Chrome automatizado (Playwright); login por API; resto del recorrido por interfaz",
+  "viewports": {
+    "escritorio": {
+      "width": 1366,
+      "height": 768
+    },
+    "movil": {
+      "width": 390,
+      "height": 844
+    },
+    "movil_emulado": true
+  },
+  "limites": [
+    "Móvil = emulación, no dispositivo físico",
+    "C07 bloquea solo /public/menu (no es 'Offline' del navegador)",
+    "Las capturas C01, C01b, C04, C04b y C08 son manuales (DevTools real); el resto fue generado con Chrome automatizado"
+  ],
+  "reemplazadas_por_capturas_manuales": [
+    "C01-solicitud-pedido.png",
+    "C04-idor-403.png",
+    "C04b-solicitud-ajena.png",
+    "C08-localstorage.png"
+  ],
+  "capturas_manuales_devtools": {
+    "descripcion": "Capturas del panel DevTools de Chrome tomadas a mano por el equipo (sesión manual); sustituyen a las tarjetas generadas por el script.",
+    "navegador": "Chrome 158 (Windows 10)",
+    "estado_inicial": "NO restaurado en esta sesión: ya existían pedidos de práctica (el pedido de C01 es el #4).",
+    "capturas": [
+      {
+        "archivo": "C01-network-pedido-headers.png",
+        "prueba": "P01",
+        "hecho": "POST http://127.0.0.1:8000/api/orders → 201 Created",
+        "x_request_id": "876c32fab56945a08d74860ed2b3b26b",
+        "fecha_encabezado": "Mon, 30 Nov 2026 23:16:12 GMT (20:16 -03:00)",
+        "pedido": 4
+      },
+      {
+        "archivo": "C01b-network-pedido-payload.png",
+        "prueba": "P01",
+        "hecho": "Cuerpo enviado: items [{id: 1, cantidad: 2}], metodo retiro, sin precios"
+      },
+      {
+        "archivo": "C04-idor-403-headers.png",
+        "prueba": "P11",
+        "hecho": "GET http://127.0.0.1:8000/api/orders/3 con la sesión de silenay (ventana de incógnito) → 403 Forbidden",
+        "x_request_id": "5f4dcbe0d1eb4a5f8dc3a68b98b7b39d",
+        "fecha_encabezado": "Mon, 30 Nov 2026 23:29:41 GMT (20:29 -03:00)"
+      },
+      {
+        "archivo": "C04b-idor-403-response.png",
+        "prueba": "P11",
+        "hecho": "Cuerpo de la respuesta: {\"detail\":\"Acceso denegado: este pedido pertenece a otro usuario\"}"
+      },
+      {
+        "archivo": "C08-localstorage-devtools.png",
+        "prueba": "P18",
+        "hecho": "Application → Local Storage → clave el_mediterraneo_carrito = [{\"id\":3,\"cantidad\":1},{\"id\":4,\"cantidad\":1}] (solo id y cantidad)"
+      }
+    ],
+    "revision_de_privacidad": "En ninguna captura se ve la cabecera Cookie, el valor de la cookie ni contraseñas."
+  }
+}

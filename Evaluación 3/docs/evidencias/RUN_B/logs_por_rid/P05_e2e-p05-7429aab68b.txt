@@ -1,0 +1,31 @@
+# P05 · rid=e2e-p05-7429aab68b · 2026-11-30T18:57:10-03:00
+
+## API_Gateway_8000.log (7 líneas)
+2026-11-30 18:56:58,615 INFO rid=e2e-p05-7429aab68b GATEWAY -> AUTH SERVICE: solicita validación de sesión (POST http://127.0.0.1:8100/introspect, secreto adjunto no registrado)
+2026-11-30 18:56:58,615 INFO rid=e2e-p05-7429aab68b AUTH SERVICE -> GATEWAY: respuesta 200
+2026-11-30 18:56:58,615 INFO rid=e2e-p05-7429aab68b sesión VALIDADA por Auth Service: user=ana roles=['user']
+2026-11-30 18:56:58,615 INFO rid=e2e-p05-7429aab68b RBAC permitido user=ana POST /orders
+2026-11-30 18:56:58,615 INFO rid=e2e-p05-7429aab68b GATEWAY ENRUTA POST /api/orders -> http://127.0.0.1:9002/orders (inyecta secreto interno y contexto de identidad)
+2026-11-30 18:57:02,989 INFO rid=e2e-p05-7429aab68b BACKEND http://127.0.0.1:9002 respondió 201
+2026-11-30 18:57:02,989 INFO rid=e2e-p05-7429aab68b ip=127.0.0.1 POST /api/orders -> 201 5031ms
+
+## Auth_Service_8100.log (3 líneas)
+2026-11-30 18:56:58,615 INFO [auth] rid=e2e-p05-7429aab68b secreto de introspección VERIFICADO (llamante autorizado: gateway) POST /introspect
+2026-11-30 18:56:58,615 INFO [auth] rid=e2e-p05-7429aab68b DB dbIdentity SELECT sessions (consulta por token, valor no registrado)
+2026-11-30 18:56:58,615 INFO [auth] rid=e2e-p05-7429aab68b AUTENTICACION/AUTORIZACION: sesión activa user=ana roles=['user'] -> active=true
+
+## Inventory_9001.log (3 líneas)
+2026-11-30 18:57:00,094 INFO [inventory] rid=e2e-p05-7429aab68b secreto interno VERIFICADO POST /inventory/reserve
+2026-11-30 18:57:00,094 INFO [inventory] rid=e2e-p05-7429aab68b DB dbInventory UPDATE products id=1 'Hummus Especial' stock 41 -> 40
+2026-11-30 18:57:00,094 INFO [inventory] rid=e2e-p05-7429aab68b DB dbInventory COMMIT reserva de stock (1 productos)
+
+## Orders_9002.log (9 líneas)
+2026-11-30 18:56:59,344 INFO [orders] rid=e2e-p05-7429aab68b secreto interno VERIFICADO POST /orders
+2026-11-30 18:56:59,344 INFO [orders] rid=e2e-p05-7429aab68b identidad recibida del gateway user=ana roles=['user']
+2026-11-30 18:56:59,344 INFO [orders] rid=e2e-p05-7429aab68b DB dbOrders SELECT idempotency_records -> no existe
+2026-11-30 18:57:00,109 INFO [orders] rid=e2e-p05-7429aab68b orders -> inventory /inventory/reserve respondió 200
+2026-11-30 18:57:00,109 INFO [orders] rid=e2e-p05-7429aab68b DB dbOrders INSERT orders id=10 total=5200 status=pending
+2026-11-30 18:57:00,109 INFO [orders] rid=e2e-p05-7429aab68b DB dbOrders INSERT order_items (1 filas) order_id=10
+2026-11-30 18:57:02,989 WARNING [orders] rid=e2e-p05-7429aab68b payments no disponible: el pedido queda pending
+2026-11-30 18:57:02,989 INFO [orders] rid=e2e-p05-7429aab68b DB dbOrders UPDATE orders id=10 status=pending
+2026-11-30 18:57:02,989 INFO [orders] rid=e2e-p05-7429aab68b DB dbOrders COMMIT pedido id=10 status=pending

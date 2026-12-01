@@ -6,10 +6,10 @@
 | **Caso de negocio** | **22. Comida mediterránea «El Mediterráneo»** |
 | **Integrantes** | Alejandro Narváez · Silenay Sarmiento |
 | **Producto evaluado** | Aplicación integrada (frontend v2.4 + API Gateway, Auth, Inventory, Orders, Clients, Payments, GraphQL y gRPC) **y** expediente verificable de su validación |
-| **Versión evaluada** | Commit del RUN oficial: `⏳ completar con docs/evidencias/RUN_A/ficha-entorno.json` (línea base: `e3935e4`) |
+| **Versión evaluada** | Commit del RUN oficial: `0252a6c2da30f317cb83e5b4221d40adb8af6ee2` (línea base: `e3935e4`) |
 | **Fecha de entrega** | `⏳ por comunicar por el docente` |
 
-> **Cómo leer este informe.** Cada afirmación sigue la cadena *requisito → criterio → prueba → ejecución → evidencia → conclusión*. Donde falta una ejecución oficial dice **⏳ pendiente** y **no** se afirma el resultado. Los ensayos hechos en una copia aislada se declaran como ensayos y no cuentan como RUN.
+> **Cómo leer este informe.** Cada afirmación sigue la cadena *requisito → criterio → prueba → ejecución → evidencia → conclusión*. Todos los resultados salen de los RUN oficiales del commit `0252a6c` (fichas y evidencias en `docs/05` y `docs/evidencias/`). Las fichas históricas RUN01–RUN14 no cuentan.
 
 ## Índice
 0. [Cómo ejecutarlo](#0-cómo-ejecutarlo) · 1. [Caso y alcance](#1-caso-y-alcance) · 2. [Línea base](#2-línea-base) · 3. [Criterios y protocolos](#3-criterios-y-protocolos-de-prueba) · 4. [Estrategia incremental](#4-estrategia-incremental) · 5. [Resultados](#5-resultados-de-las-ejecuciones) · 6. [Incidencias y correcciones](#6-incidencias-y-correcciones) · 7. [Indicadores](#7-indicadores) · 8. [Conclusiones](#8-conclusiones-por-flujo-y-global) · 9. [Componentes condicionales y limitaciones](#9-componentes-condicionales-limitaciones-y-amenazas-a-la-validez) · 10. [Contribuciones](#10-bitácora-y-contribuciones) · 11. [Capturas](#11-capturas-de-pantalla) · 12. [Entregables y control final](#12-entregables-y-control-final)
@@ -40,7 +40,7 @@ El script restaura los datos, inicia los servicios guardando sus logs, corre `te
 * **Secretos:** `.env` no se versiona ni se entrega; no hay valores por defecto (los servicios no arrancan sin ellos).
 * **Cuentas ficticias:** `ana` (user), `silenay` (user, usada como cuenta **ajena**), `administrador1` (admin). Las contraseñas están en el manual del video y en `auth_service/db_auth.py`, no en este informe.
 * **Suite en memoria (regresión):** `py -m pytest tests -q` (no necesita servicios; las pruebas reales aparecen como *omitidas*).
-* **Pasos manuales:** solo P15, P18 y P27 (navegador) y la decisión de hacer commit.
+* **Pruebas de navegador:** `py scripts\capturas_e3.py` (Chrome automatizado) o a mano con `docs/09`.
 
 ### Estructura
 ```
@@ -156,21 +156,28 @@ Se integró por capas, de lo más acotado a lo más dependiente (detalle en [`do
 
 ## 5. Resultados de las ejecuciones
 
-> **Estado: ⏳ RUN oficial pendiente.** Completar esta sección **copiando** lo observado de `docs/evidencias/RUN_A/salida-pytest.txt` y `RUN_B/…` (resultado observado **antes** de interpretar). No sumar ejecuciones de distintos commits como una sola muestra.
+Todas las ejecuciones corrieron sobre el commit `0252a6c2da30f317cb83e5b4221d40adb8af6ee2` (árbol limpio), Windows 10, Python 3.12.2, desde estado inicial restaurado. Fichas completas en [`docs/05-registro-ejecuciones-evidencias.md`](docs/05-registro-ejecuciones-evidencias.md).
 
-| RUN | Commit | Fecha/hora | Entorno | Pruebas | Aprobadas | Fallidas | Bloqueadas | No ejecutadas |
-|---|---|---|---|---|---|---|---|---|
-| RUN_A | ⏳ | ⏳ | ⏳ | 33 reales | ⏳ | ⏳ | ⏳ | ⏳ |
-| RUN_B (repetición) | ⏳ | ⏳ | ⏳ | 33 reales | ⏳ | ⏳ | ⏳ | ⏳ |
-| Manual (P15, P18, P27) | ⏳ | ⏳ | Chrome 1366×768 y 390×844 (emulado) | 3 | ⏳ | ⏳ | ⏳ | ⏳ |
+| RUN | Fecha/hora | Qué ejecutó | Aprobadas | Fallidas | Bloqueadas | Omitidas |
+|---|---|---|---|---|---|---|
+| RUN_A | 2026-11-30 18:45 -03:00 | 33 pruebas contra procesos y puertos reales (309,74 s) | **33** | 0 | 0 | 0 |
+| RUN_B (repetición) | 2026-11-30 18:53 -03:00 | Igual, desde estado inicial restaurado (307,99 s) | **33** | 0 | 0 | 0 |
+| RUN_P26 (regresión) | 2026-11-30 19:11 -03:00 | `py -m pytest tests -q` (en memoria) | **42** | 0 | 0 | 33 (las reales, que corren en RUN_A/B) |
+| RUN_M (navegador) | 2026-11-30 19:10 -03:00 | P14-interfaz, P15, P18, P27 con Chrome 158 (1366×768 y 390×844 emulado) | P14, P15, P18 | P27 **parcial** | 0 | 0 |
 
-**Ensayo previo (copia aislada, sin commit; no es un RUN):** 32 de 33 pruebas reales aprobadas y 1 fallida por una prueba mal diseñada (P02, INC-05), corregida y repetida por separado con resultado aprobado. Sirvió para validar la herramienta y detectar defectos de las pruebas, **no** para acreditar el sistema.
+**Repetibilidad:** P01–P13 pasaron en RUN_A y en RUN_B; no hubo resultados intermitentes.
 
-### Matriz de trazabilidad
-Requisito → flujo → pantalla → rol → servicio → criterio → prueba → ejecución → evidencia → conclusión: [`docs/03-matriz-trazabilidad.csv`](docs/03-matriz-trazabilidad.csv) (editable en Excel; separador `;`). Su estado actual es **«No ejecutada — RUN oficial pendiente»** en todas las filas; se actualiza con el RUN.
+### Observaciones relevantes (registradas antes de interpretar)
+- **P05 (Payments caído):** `POST /api/orders` respondió 201 con `status=pending`, 0 pagos y el stock reservado; el reintento con la misma `X-Idempotency-Key` siguió `pending` y sin pago (no se reintenta el cobro); la anulación por admin devolvió el stock. → **INC-02**.
+- **P09:** con Inventory o Clients caídos, `avisoParcial` apareció y al recuperarlos la respuesta volvió completa; con Orders caído, `resumenPedido: null` (sin datos falsos, sin aviso explícito).
+- **P12-expirada:** con `SESSION_TTL=3 s`, 401 al expirar. **P01:** pedido #1 por $10.400, stock 50 → 48, mismo `X-Request-ID` en las 5 capas.
+- **P27:** sin desbordamiento horizontal en 5 pantallas × 2 viewports; **botones `+/−` y eliminar del carrito de 23–26×31 px**, por debajo de los 44 px de la lista de verificación → **INC-10**.
 
-### Cadena probatoria de ejemplo (la estructura que tendrá cada fila al completarse)
-`P01` → `RUN_A` → `evidencias.jsonl` (rid, HTTP 201) · `logs_por_rid/P01_<rid>.txt` (gateway, auth, orders, inventory, payments con el mismo rid) · `persistencia-final.txt` (1 pedido, 1 pago, stock 48) · captura C01 (Network) → conclusión comparada contra CA08.
+### 5.1 Matriz de trazabilidad
+Requisito → flujo → pantalla → rol → servicio → criterio → prueba → ejecución → evidencia → conclusión: [`docs/03-matriz-trazabilidad.csv`](docs/03-matriz-trazabilidad.csv) (editable en Excel, separador `;`).
+
+### 5.2 Ejemplo de cadena probatoria (P01)
+`P01` → `RUN_A` (rid `e2e-p01-efd308d80b`) y `RUN_B` (rid `e2e-p01-2dcf5cdaaa`) → `evidencias.jsonl` (201, pedido #1, total 10400, stock 50→48) · `logs_por_rid/P01_<rid>.txt` (gateway, auth, orders, inventory y payments con el mismo rid) · `persistencia-final.txt` · capturas C01 y C02 → comparado con **CA08**: se cumple.
 
 ---
 
@@ -180,43 +187,44 @@ Detalle completo en [`docs/06-registro-incidencias.md`](docs/06-registro-inciden
 
 | ID | Resumen | Causa | Corrección | Estado |
 |---|---|---|---|---|
-| INC-01 | `resumenPedido` omitía en silencio los datos del cliente si Clients fallaba (parecía completo) | `except: pass` sin `avisoParcial` (confirmada por lectura de código) | `avisoParcial` con aviso de datos de cliente (`025caa6`) | Corregida · RUN pendiente |
-| INC-02 | Pedido `pending` retiene stock si Payments falla | Sin TTL de reservas ni reintento de cobro (decisión de diseño) | Limitación declarada; mitigación: anulación por admin devuelve el stock | **Abierta** (limitación) |
-| INC-03 | GraphQL revelaba qué pedidos ajenos existen (error ≠ `null`) | Ramas distintas 403/404 | El 403 devuelve `null` igual que el inexistente (`ed4606e`) | Corregida · RUN pendiente |
-| INC-04…09 | Fallos del proceso de validación (suite que fallaba 7 pruebas, aserciones débiles, documentación sin respaldo, RUN sin hash, bases con datos de pruebas) | Ver registro | INCR-06…11 | Corregidas |
+| INC-01 | `resumenPedido` omitía en silencio los datos del cliente si Clients fallaba (parecía completo) | `except: pass` sin `avisoParcial` (confirmada por lectura de código) | `avisoParcial` con aviso de datos de cliente (`025caa6`) | **Cerrada**: P09-clients aprobada en RUN_A y RUN_B |
+| INC-02 | Pedido `pending` retiene stock si Payments falla; el reintento no cobra | Sin TTL de reservas ni reintento de cobro (decisión de diseño) | Limitación declarada; mitigación: la anulación por admin devuelve el stock | **Abierta** (confirmada con evidencia de RUN_A y RUN_B) |
+| INC-03 | GraphQL revelaba qué pedidos ajenos existen (error distinto de `null`) | Ramas distintas para 403 y 404 | El 403 devuelve `null`, igual que el inexistente (`ed4606e`) | **Cerrada**: P07 aprobada en RUN_A y RUN_B |
+| INC-04 a 09 | Fallos del proceso de validación: suite que fallaba 7 pruebas, P02 mal diseñada, aserciones débiles, documentación sin respaldo, RUN sin hash, bases con datos de pruebas | Ver registro | INCR-06…12 | **Cerradas** (33/33 en RUN_A y RUN_B); INC-09: restaurar bases antes del commit final |
+| INC-10 | Botones `+/−` y eliminar del carrito de 23–26×31 px (< 44 px táctiles) | Hipótesis: botones pequeños sin tamaño mínimo táctil | No aplicada; se declara y P27 queda parcial | **Abierta** |
 
-**Incidencias abiertas y su efecto sobre las conclusiones:** INC-02 limita el uso en producción (pedidos pendientes abandonados) pero no invalida las conclusiones de integridad de pago.
+**Incidencias abiertas y su efecto sobre las conclusiones:** INC-02 limita el uso en producción (pedidos pendientes abandonados) pero no invalida las conclusiones de integridad de pago; INC-10 deja el requisito «responsivo» como parcialmente demostrado.
 
 ---
 
 ## 7. Indicadores
 
-Fórmulas fijadas antes de ejecutar (guía, Etapa 6). Regla de intermitencia: una prueba es **aprobada** solo si pasa en **todas** sus repeticiones.
+Fórmulas fijadas antes de ejecutar (guía, Etapa 6). Regla de intermitencia: una prueba es **aprobada** solo si pasa en **todas** sus repeticiones (se cumplió en RUN_A y RUN_B).
 
-| Indicador | Fórmula | Valor | Estado |
-|---|---|---:|---|
-| Cobertura del diseño | requisitos con criterios y pruebas / requisitos en alcance | **11/11 = 100 %** | Calculado (mide planificación, no logro) |
-| Ejecución del plan | pruebas distintas aprobadas o fallidas / 27 planificadas | ⏳ `__/27` | Con el RUN oficial |
-| Aprobación observada | aprobadas / ejecutadas | ⏳ | Con el RUN oficial |
-| Logro demostrado | requisitos con criterios cumplidos y evidencia suficiente / 11 | ⏳ `__/11` | Con el RUN oficial (parcial no cuenta) |
+| Indicador | Fórmula | Valor |
+|---|---|---:|
+| Cobertura del diseño | requisitos con criterios y pruebas / requisitos en alcance | **11/11 = 100 %** |
+| Ejecución del plan | pruebas distintas aprobadas o fallidas / 27 planificadas | **27/27 = 100 %** (0 bloqueadas, 0 no ejecutadas) |
+| Aprobación observada | aprobadas / ejecutadas | **26/27 = 96,3 %** (P27 parcial no cuenta como aprobada) |
+| Logro demostrado | requisitos con criterios cumplidos y evidencia suficiente / 11 | **9/11 = 81,8 %** (R09 gRPC y «responsivo» son parciales) |
 
-Hasta que exista el RUN oficial, los tres últimos son **0 % / no calculables** y así figuran en [`docs/07-analisis-conclusiones-e-indicadores.md`](docs/07-analisis-conclusiones-e-indicadores.md). Los porcentajes no equivalen a probabilidad de éxito en producción.
+Los porcentajes no equivalen a probabilidad de éxito en producción. Detalle en [`docs/07-analisis-conclusiones-e-indicadores.md`](docs/07-analisis-conclusiones-e-indicadores.md).
 
 ---
 
 ## 8. Conclusiones por flujo y global
 
-> Se redactan **después** del RUN, con la estructura: *«El flujo X se verificó en las ejecuciones RUN_A y RUN_B del commit …; interfaz y backend mostraron …; no se probó …»*. Clasificar cada una como **demostrada en el entorno evaluado**, **parcialmente demostrada** o **no demostrada**; evitar «sin errores», «totalmente seguro» o «listo para producción».
-
 | Flujo | Conclusión | Límite de validez | Riesgo pendiente / próxima acción |
 |---|---|---|---|
-| F05 Pedido y pago | ⏳ | Pagos con doble de prueba (solo contrato simulado) | TTL de reservas (INC-02) |
-| F07 Resumen GraphQL | ⏳ | Un solo equipo, datos ficticios | — |
-| F06 Acceso a pedidos | ⏳ | No se probó concurrencia masiva | — |
-| F01–F04, F08–F10 | ⏳ | Emulación móvil, no dispositivo físico | — |
-| F11–F13 (solo API) | ⏳ | Sin pantalla: no hay validación de interfaz | Construir pantallas de administración |
-| F14 gRPC | máx. «demostrada a nivel de servicio» | Analítica de demostración; sin consumidor | Panel de analítica |
-| Global | ⏳ | — | — |
+| F05 Pedido y pago | **Demostrada** en el entorno evaluado (RUN_A y RUN_B) | Pagos con doble de prueba (solo contrato simulado) | INC-02: TTL de reservas y reintento de cobro |
+| F07 Resumen GraphQL | **Demostrada** | Con Orders caído devuelve `null` sin aviso explícito | Aviso explícito |
+| F06 Acceso a pedidos | **Demostrada** | No se probó concurrencia | — |
+| F01–F04, F08–F10 | **Demostradas** (F01 y F04 con navegador automatizado) | Chrome headless; no dispositivo físico | — |
+| F11–F13 | **Demostradas solo a nivel de API** | Sin pantalla | Construir pantallas de administración |
+| F14 gRPC | **Parcial** (nivel de servicio) | Analítica de demostración; sin consumidor | Panel de analítica |
+| Seguridad (F15) | **Demostrada** en el entorno evaluado | No es una auditoría; sin TLS/mTLS | TLS/mTLS |
+| Responsivo (P27) | **Parcial** | Emulación; validación y rotación no verificadas; INC-10 | Corregir tamaño táctil |
+| **Global** | En el commit `0252a6c` y en el entorno evaluado, los flujos de pedido, consulta protegida, agregación GraphQL, registro y sesión, administración de carta y rechazos de seguridad se comportaron según sus criterios en dos ejecuciones independientes, con resultados coherentes entre interfaz, respuestas, logs y bases de datos. | No se concluye sobre rendimiento, concurrencia, proveedor de pago real, dispositivos físicos ni disponibilidad | INC-02 e INC-10 abiertas |
 
 ---
 
@@ -242,35 +250,30 @@ Hasta que exista el RUN oficial, los tres últimos son **0 % / no calculables** 
 
 | Integrante | Aportes (respaldados por commits y documentos) |
 |---|---|
-| **Silenay Sarmiento** | Línea base y alcance (Etapa 1), protocolo de pruebas CA01–CA30 y P01–P27 (Etapa 2), manual del video de Avance 1, revisión de código y corrección de la suite real y de la documentación, herramientas de RUN |
-| **Alejandro Narváez** | Revisión cruzada del protocolo, primera suite real y fallos inducidos, robustecimiento de `graphql_gateway/schema.py` (`avisoParcial`, privacidad), bitácora, incidencias y matriz |
+| **Silenay Sarmiento** | Línea base y alcance (Etapa 1), protocolo CA01–CA30 y P01–P27 (Etapa 2), manual del video de Avance 1, reescritura de la suite real (`tests/e2e_real`), herramientas de RUN y de capturas, corrección de la documentación y ejecución de RUN_A, RUN_B, RUN_P26 y RUN_M. Commits `185eda3`, `1bcdb42`, `6e1ecda`, `0252a6c` (autor git `Silsuerenller`). |
+| **Alejandro Narváez** | Observabilidad y verificación de secretos (`e3935e4`), revisión cruzada del protocolo, primera suite real y fallos inducidos (`025caa6`), `avisoParcial` y privacidad en `graphql_gateway/schema.py` (`02dd920`, `ed4606e`), bitácora, incidencias y matriz. |
 
-*(Ajustar según el historial real: `git log --format="%h %an %s" -- "Evaluación 3"`. Cada integrante debe poder explicar cualquier parte en la defensa.)* Guion de defensa: [`docs/08-guion-defensa-y-contribuciones.md`](docs/08-guion-defensa-y-contribuciones.md).
+*(Fuente: `git log --format="%h %an %s" -- "Evaluación 3"`. Cada integrante debe poder explicar cualquier parte en la defensa.)* Guion de defensa: [`docs/08-guion-defensa-y-contribuciones.md`](docs/08-guion-defensa-y-contribuciones.md).
 
 ---
 
 ## 11. Capturas de pantalla
 
-Las capturas de `docs/img/` son del frontend de la **Evaluación 2** (2026-11-09) y se muestran solo como **estado base**; **no son evidencia de los RUN de esta evaluación**. Las capturas de la Evaluación 3 se guardan en `docs/evidencias/<RUN>/manual/` y se obtienen siguiendo [`docs/10-guia-de-capturas.md`](docs/10-guia-de-capturas.md).
+Generadas el 2026-11-30 19:10 -03:00 con `scripts/capturas_e3.py` (Chrome 158 automatizado; commit `0252a6c`), en `docs/evidencias/CAPTURAS_A/` junto con `ficha-capturas.json`. **Declaración:** C01, C01b, C04, C04b y C08 son **capturas manuales del panel DevTools de Chrome** (sesión manual del 2026-11-30, 20:16–20:39 -03:00, sin restaurar el estado inicial: el pedido de C01 es el #4); las demás se generaron con Chrome automatizado (el inicio de sesión se hace por API y el resto por interfaz); el móvil es emulación (390×844).
 
-### Estado base (Evaluación 2)
-| Inicio | Menú | Móvil |
-|---|---|---|
-| ![inicio](docs/img/01-inicio.png) | ![menú](docs/img/02-menu.png) | ![móvil](docs/img/11-movil.png) |
-
-### Evidencias de la Evaluación 3 (⏳ agregar al tomarlas)
 | ID | Qué muestra | Prueba | Archivo |
 |---|---|---|---|
-| C01 | Network: `POST /api/orders` 201, `X-Request-ID`, payload sin precios | P01 | `docs/evidencias/RUN_A/manual/C01-network-pedido.png` |
-| C02 | Confirmación con recuadro de resumen GraphQL | P06 | `…/C02-confirmacion-graphql.png` |
-| C03 | Mis pedidos de `ana` (solo los suyos) | P10 | `…/C03-mis-pedidos.png` |
-| C04 | Network: `GET /api/orders/{id ajeno}` → 403 | P11 | `…/C04-idor-403.png` |
-| C05 | Panel admin visto con `ana` → sin permiso | P13 | `…/C05-sin-permiso.png` |
-| C06 | Menú con un filtro de categoría y estado vacío | P14 | `…/C06-filtro-y-vacio.png` |
-| C07 | Menú en modo *Offline* (mensaje de error) | P15 | `…/C07-menu-offline.png` |
-| C08 | `localStorage` del carrito (`id`,`cantidad`) | P18 | `…/C08-localstorage.png` |
-| C09 | Sesión expirada → pide ingresar | P12 | `…/C09-sesion-expirada.png` |
-| C10–C14 | Menú, carrito, entrega, confirmación y «Mis pedidos» en **390×844** (más escritorio 1366×768) | P27 | `…/C10…C14-movil-*.png` |
+| C01 / C01b | DevTools: `POST /api/orders` 201, `X-Request-ID`; cuerpo enviado sin precios | P01 | `C01-network-pedido-headers.png`, `C01b-network-pedido-payload.png` |
+| C02 | Confirmación con resumen GraphQL | P06 | `C02-confirmacion-graphql.png` |
+| C03 | Mis pedidos de `ana` | P10 | `C03-mis-pedidos.png` |
+| C04 / C04b | DevTools: pedido ajeno → 403 y cuerpo de la respuesta | P11 | `C04-idor-403-headers.png`, `C04b-idor-403-response.png` |
+| C05 | Panel admin visto por un `user` | P13 | `C05-sin-permiso.png` |
+| C06a / C06b | Filtro Hummus y estado vacío | P14 | `C06a-filtro-hummus.png`, `C06b-estado-vacio.png` |
+| C07a / C07b | Error de comunicación del menú y recuperación | P15 | `C07a-…`, `C07b-…` |
+| C08 | DevTools: `localStorage` del carrito (solo `id` y `cantidad`) | P18 | `C08-localstorage-devtools.png` |
+| C09 | Sesión cerrada: pide ingresar | P12 | `C09-sesion-expirada.png` |
+| C10–C14, C10b | Móvil: menú, hamburguesa, carrito, entrega, confirmación, mis pedidos | P27 | `C1*-movil-*.png` |
+| P27-escritorio-* | Escritorio 1366×768 | P27 | `P27-escritorio-*.png` |
 
 ---
 
@@ -281,7 +284,7 @@ Las capturas de `docs/img/` son del frontend de la **Evaluación 2** (2026-11-09
 | 1. Aplicación integrada y despliegue reproducible | Esta carpeta; `scripts/`, `requirements.txt`, `.env.example`, `docker-compose.yml` (no ejecutado) |
 | 2. Informe | Este `README.md` + `docs/01`…`docs/08` |
 | 3. Matriz de trazabilidad | `docs/03-matriz-trazabilidad.csv` |
-| 4. Paquete de evidencias | `docs/evidencias/<RUN>/` (ver §0) + `docs/evidencias/…/manual/` |
+| 4. Paquete de evidencias | `docs/evidencias/RUN_A/`, `RUN_B/`, `RUN_P26/`, `CAPTURAS_A/` |
 | 5. Pruebas y reproducción | `tests/e2e_real/`, `scripts/ejecutar-run.ps1`, `docs/09-protocolo-manual-navegador.md`, restauración con `reiniciar_datos_demo.py` |
 | 6. Bitácora y contribuciones | `docs/04`, `docs/06`, `docs/08`, `git log` |
 

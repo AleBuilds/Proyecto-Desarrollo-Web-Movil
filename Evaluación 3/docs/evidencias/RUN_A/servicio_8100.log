@@ -1,0 +1,42 @@
+INFO:     Started server process [29476]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8100 (Press CTRL+C to quit)
+INFO:     127.0.0.1:59184 - "GET /health HTTP/1.1" 200 OK
+2026-11-30 18:50:09,662 INFO [auth] rid=6e7c78d5a5ff424b9ef2ac8a3aea4a7f DB dbIdentity SELECT identities username=ana
+2026-11-30 18:50:09,784 INFO [auth] rid=6e7c78d5a5ff424b9ef2ac8a3aea4a7f LOGIN OK username=ana roles=user; DB dbIdentity INSERT sessions (token opaco no se registra) ttl=3s
+INFO:     127.0.0.1:59188 - "POST /login HTTP/1.1" 200 OK
+2026-11-30 18:50:10,613 INFO [auth] rid=b816940efd434d88b2a8b2af627ab1fa secreto de introspección VERIFICADO (llamante autorizado: gateway) POST /introspect
+2026-11-30 18:50:10,629 INFO [auth] rid=b816940efd434d88b2a8b2af627ab1fa DB dbIdentity SELECT sessions (consulta por token, valor no registrado)
+2026-11-30 18:50:10,629 INFO [auth] rid=b816940efd434d88b2a8b2af627ab1fa AUTENTICACION/AUTORIZACION: sesión activa user=ana roles=['user'] -> active=true
+INFO:     127.0.0.1:59189 - "POST /introspect HTTP/1.1" 200 OK
+INFO:     Started server process [23276]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8100 (Press CTRL+C to quit)
+INFO:     127.0.0.1:59196 - "GET /health HTTP/1.1" 200 OK
+2026-11-30 18:51:12,495 INFO [auth] rid=21167ac64e51471cbe16e1132c75660c DB dbIdentity SELECT identities username=no_existe_rl
+2026-11-30 18:51:12,698 WARNING [auth] rid=21167ac64e51471cbe16e1132c75660c LOGIN FALLIDO username=no_existe_rl -> 401
+INFO:     127.0.0.1:59207 - "POST /login HTTP/1.1" 401 Unauthorized
+2026-11-30 18:51:13,442 INFO [auth] rid=656c5a293f6b4197a114035883625fcd DB dbIdentity SELECT identities username=no_existe_rl
+2026-11-30 18:51:13,576 WARNING [auth] rid=656c5a293f6b4197a114035883625fcd LOGIN FALLIDO username=no_existe_rl -> 401
+INFO:     127.0.0.1:59208 - "POST /login HTTP/1.1" 401 Unauthorized
+2026-11-30 18:51:14,368 INFO [auth] rid=0024a609bacf496aacfc107da252ba16 DB dbIdentity SELECT identities username=no_existe_rl
+2026-11-30 18:51:14,480 WARNING [auth] rid=0024a609bacf496aacfc107da252ba16 LOGIN FALLIDO username=no_existe_rl -> 401
+INFO:     127.0.0.1:59209 - "POST /login HTTP/1.1" 401 Unauthorized
+2026-11-30 18:51:15,182 INFO [auth] rid=5f42a31ba31148ef815a1ec0dc3f23c5 DB dbIdentity SELECT identities username=no_existe_rl
+2026-11-30 18:51:15,313 WARNING [auth] rid=5f42a31ba31148ef815a1ec0dc3f23c5 LOGIN FALLIDO username=no_existe_rl -> 401
+INFO:     127.0.0.1:59210 - "POST /login HTTP/1.1" 401 Unauthorized
+2026-11-30 18:51:15,981 INFO [auth] rid=08feb6b7ee7c44ef8ff07facafea13d2 DB dbIdentity SELECT identities username=no_existe_rl
+2026-11-30 18:51:16,106 WARNING [auth] rid=08feb6b7ee7c44ef8ff07facafea13d2 LOGIN FALLIDO username=no_existe_rl -> 401
+INFO:     127.0.0.1:59212 - "POST /login HTTP/1.1" 401 Unauthorized
+2026-11-30 18:51:17,514 INFO [auth] rid=de469132fdc4418abe9168c013e0fe13 secreto de introspección VERIFICADO (llamante autorizado: gateway) POST /register
+INFO:     127.0.0.1:59214 - "POST /register HTTP/1.1" 201 Created
+2026-11-30 18:51:18,318 INFO [auth] rid=d9a505b3eb1f4d869d31704144574d79 secreto de introspección VERIFICADO (llamante autorizado: gateway) POST /register
+INFO:     127.0.0.1:59216 - "POST /register HTTP/1.1" 201 Created
+2026-11-30 18:51:19,181 INFO [auth] rid=076806496e6b4090bbc112e950b35950 secreto de introspección VERIFICADO (llamante autorizado: gateway) POST /register
+INFO:     127.0.0.1:59218 - "POST /register HTTP/1.1" 201 Created
+2026-11-30 18:51:19,999 INFO [auth] rid=c6c93218b1984df888f3df529bb6cacb secreto de introspección VERIFICADO (llamante autorizado: gateway) POST /register
+INFO:     127.0.0.1:59220 - "POST /register HTTP/1.1" 201 Created
+2026-11-30 18:51:20,832 INFO [auth] rid=169003f850f642abb8ca8b8048dc1d1e secreto de introspección VERIFICADO (llamante autorizado: gateway) POST /register
+INFO:     127.0.0.1:59222 - "POST /register HTTP/1.1" 201 Created

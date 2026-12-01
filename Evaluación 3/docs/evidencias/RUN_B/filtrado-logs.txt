@@ -1,0 +1,10 @@
+﻿P01              rid=e2e-p01-2dcf5cdaaa  servicios con lÝneas: 5
+P02              rid=e2e-p02-9d132f4fdd  servicios con lÝneas: 4
+P06              rid=e2e-p06-29e8be646d  servicios con lÝneas: 1
+P11              rid=e2e-p11-62744eb111  servicios con lÝneas: 3
+P16              rid=e2e-p16-ef964dd6d9  servicios con lÝneas: 3
+P05              rid=e2e-p05-7429aab68b  servicios con lÝneas: 4
+P09-inventory    rid=e2e-p09-inv-fb503db0de  servicios con lÝneas: 1
+P09-clients      rid=e2e-p09-cli-027436fc5e  servicios con lÝneas: 1
+P09-orders       rid=e2e-p09-ord-828974d1c9  servicios con lÝneas: 1
+9 rid filtrados en C:\xampp\htdocs\dwm2026\Proyecto-Desarrollo-Web-Movil\Evaluaci¾n 3\docs\evidencias\RUN_B\logs_por_rid

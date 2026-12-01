@@ -1,0 +1,10 @@
+# P16 · rid=e2e-p16-72237bfb71 · 2026-11-30T18:47:50-03:00
+
+## API_Gateway_8000.log (1 líneas)
+2026-11-30 18:47:48,721 INFO rid=e2e-p16-72237bfb71 ip=127.0.0.1 POST /auth/register -> 201 859ms
+
+## Auth_Service_8100.log (1 líneas)
+2026-11-30 18:47:48,578 INFO [auth] rid=e2e-p16-72237bfb71 secreto de introspección VERIFICADO (llamante autorizado: gateway) POST /register
+
+## Clients_9003.log (1 líneas)
+2026-11-30 18:47:48,705 INFO [clients] rid=e2e-p16-72237bfb71 secreto interno VERIFICADO POST /clients

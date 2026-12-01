@@ -1,0 +1,34 @@
+INFO:     Started server process [1440]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:9003 (Press CTRL+C to quit)
+INFO:     127.0.0.1:59530 - "GET /health HTTP/1.1" 200 OK
+2026-11-30 18:57:41,963 INFO [clients] rid=None secreto interno VERIFICADO GET /clients/me
+INFO:     127.0.0.1:59535 - "GET /clients/me HTTP/1.1" 200 OK
+2026-11-30 18:57:55,881 INFO [clients] rid=None secreto interno VERIFICADO GET /clients/me
+INFO:     127.0.0.1:59552 - "GET /clients/me HTTP/1.1" 200 OK
+2026-11-30 18:59:08,264 INFO [clients] rid=84f8976641e54cad872657d7226b05c2 secreto interno VERIFICADO POST /clients
+INFO:     127.0.0.1:59576 - "POST /clients HTTP/1.1" 201 Created
+2026-11-30 18:59:09,059 INFO [clients] rid=aeebe4df28cb4920ade0fcaf7d05777c secreto interno VERIFICADO POST /clients
+INFO:     127.0.0.1:59578 - "POST /clients HTTP/1.1" 201 Created
+2026-11-30 18:59:09,899 INFO [clients] rid=7cd3b4bed94d4cc79250128ca183b1f5 secreto interno VERIFICADO POST /clients
+INFO:     127.0.0.1:59580 - "POST /clients HTTP/1.1" 201 Created
+2026-11-30 18:59:10,727 INFO [clients] rid=95cbe0927d834980bf18e87532492dcf secreto interno VERIFICADO POST /clients
+INFO:     127.0.0.1:59582 - "POST /clients HTTP/1.1" 201 Created
+2026-11-30 18:59:11,575 INFO [clients] rid=902000fecc1f4971b4da59481f9879ba secreto interno VERIFICADO POST /clients
+INFO:     127.0.0.1:59584 - "POST /clients HTTP/1.1" 201 Created
+2026-11-30 18:59:12,996 INFO [clients] rid=8d7b69ba2d0f4ecb86802e323e47a8c5 secreto interno VERIFICADO POST /contact
+2026-11-30 18:59:13,033 INFO [clients] rid=8d7b69ba2d0f4ecb86802e323e47a8c5 DB dbClients INSERT contact_messages id=8 COMMIT
+INFO:     127.0.0.1:59586 - "POST /contact HTTP/1.1" 201 Created
+2026-11-30 18:59:13,728 INFO [clients] rid=b880c83c942544e387ed7054105f6d5a secreto interno VERIFICADO POST /contact
+2026-11-30 18:59:13,743 INFO [clients] rid=b880c83c942544e387ed7054105f6d5a DB dbClients INSERT contact_messages id=9 COMMIT
+INFO:     127.0.0.1:59587 - "POST /contact HTTP/1.1" 201 Created
+2026-11-30 18:59:14,430 INFO [clients] rid=ea531b73ccbf418598c536ece963e0af secreto interno VERIFICADO POST /contact
+2026-11-30 18:59:14,446 INFO [clients] rid=ea531b73ccbf418598c536ece963e0af DB dbClients INSERT contact_messages id=10 COMMIT
+INFO:     127.0.0.1:59588 - "POST /contact HTTP/1.1" 201 Created
+2026-11-30 18:59:15,141 INFO [clients] rid=e63c55c1eba84a07b8345d95bffa3a73 secreto interno VERIFICADO POST /contact
+2026-11-30 18:59:15,157 INFO [clients] rid=e63c55c1eba84a07b8345d95bffa3a73 DB dbClients INSERT contact_messages id=11 COMMIT
+INFO:     127.0.0.1:59589 - "POST /contact HTTP/1.1" 201 Created
+2026-11-30 18:59:15,826 INFO [clients] rid=7f4a2181003c4a1ca3fcde4671cd6fe6 secreto interno VERIFICADO POST /contact
+2026-11-30 18:59:15,842 INFO [clients] rid=7f4a2181003c4a1ca3fcde4671cd6fe6 DB dbClients INSERT contact_messages id=12 COMMIT
+INFO:     127.0.0.1:59590 - "POST /contact HTTP/1.1" 201 Created

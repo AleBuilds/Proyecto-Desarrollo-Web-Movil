@@ -1,0 +1,21 @@
+INFO:     Started server process [3216]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:9001 (Press CTRL+C to quit)
+INFO:     127.0.0.1:59137 - "GET /health HTTP/1.1" 200 OK
+2026-11-30 18:49:33,045 INFO [inventory] rid=None secreto interno VERIFICADO GET /products
+INFO:     127.0.0.1:59142 - "GET /products HTTP/1.1" 200 OK
+2026-11-30 18:49:35,910 INFO [inventory] rid=c33c349ec4ee4ec597f9e0927e8198dd secreto interno VERIFICADO POST /inventory/reserve
+2026-11-30 18:49:35,910 INFO [inventory] rid=c33c349ec4ee4ec597f9e0927e8198dd DB dbInventory UPDATE products id=1 'Hummus Especial' stock 40 -> 39
+2026-11-30 18:49:35,923 INFO [inventory] rid=c33c349ec4ee4ec597f9e0927e8198dd DB dbInventory COMMIT reserva de stock (1 productos)
+INFO:     127.0.0.1:59146 - "POST /inventory/reserve HTTP/1.1" 200 OK
+2026-11-30 18:49:39,716 INFO [inventory] rid=None secreto interno VERIFICADO GET /products
+INFO:     127.0.0.1:59151 - "GET /products HTTP/1.1" 200 OK
+2026-11-30 18:49:48,150 INFO [inventory] rid=None secreto interno VERIFICADO GET /products
+INFO:     127.0.0.1:59160 - "GET /products HTTP/1.1" 200 OK
+2026-11-30 18:49:51,550 INFO [inventory] rid=8f290e82aecb4e7cadcbf3bfb307fc29 secreto interno VERIFICADO POST /inventory/reserve
+2026-11-30 18:49:51,550 INFO [inventory] rid=8f290e82aecb4e7cadcbf3bfb307fc29 DB dbInventory UPDATE products id=1 'Hummus Especial' stock 39 -> 38
+2026-11-30 18:49:51,565 INFO [inventory] rid=8f290e82aecb4e7cadcbf3bfb307fc29 DB dbInventory COMMIT reserva de stock (1 productos)
+INFO:     127.0.0.1:59166 - "POST /inventory/reserve HTTP/1.1" 200 OK
+2026-11-30 18:50:03,037 INFO [inventory] rid=None secreto interno VERIFICADO GET /products
+INFO:     127.0.0.1:59179 - "GET /products HTTP/1.1" 200 OK

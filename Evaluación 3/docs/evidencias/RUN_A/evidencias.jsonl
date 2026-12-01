@@ -1,0 +1,33 @@
+{"ts": "2026-11-30T18:46:25-03:00", "prueba": "P01", "rid": "e2e-p01-efd308d80b", "http": 201, "pedido": 1, "total": 10400, "stock_antes": 50, "stock_despues": 48}
+{"ts": "2026-11-30T18:46:33-03:00", "prueba": "P02", "rid": "e2e-p02-b9a7fa9520", "http": 409, "limite_contrato_21": 422, "efectos": "ninguno"}
+{"ts": "2026-11-30T18:46:36-03:00", "prueba": "P03", "rid": null, "sin_sesion": 401, "delivery_sin_direccion": 400}
+{"ts": "2026-11-30T18:46:40-03:00", "prueba": "P04", "rid": null, "pedido": 2, "stock_antes": 48, "stock_despues": 47}
+{"ts": "2026-11-30T18:46:49-03:00", "prueba": "P06", "rid": "e2e-p06-aafce2282a", "http": 200, "pedido": 3, "aviso_parcial": null}
+{"ts": "2026-11-30T18:47:01-03:00", "prueba": "P07", "rid": null, "ajeno_igual_a_inexistente": true, "admin_accede": true, "pedido": 4}
+{"ts": "2026-11-30T18:47:04-03:00", "prueba": "P08", "rid": null, "profundidad_7": 400, "profundidad_6": 200}
+{"ts": "2026-11-30T18:47:22-03:00", "prueba": "P10", "rid": null, "pedido_ana": 5, "pedido_silenay": 6}
+{"ts": "2026-11-30T18:47:28-03:00", "prueba": "P11", "rid": "e2e-p11-67f98820bd", "http": 403}
+{"ts": "2026-11-30T18:47:35-03:00", "prueba": "P12-parte1", "rid": null, "sin_cookie": 401, "cookie_cerrada": 401}
+{"ts": "2026-11-30T18:47:45-03:00", "prueba": "P13", "rid": null, "user_patch": 403, "admin_valida": 200, "admin_invalida": 409}
+{"ts": "2026-11-30T18:47:47-03:00", "prueba": "P14", "rid": null, "http": 200, "productos": 9, "categorias": ["ensaladas", "falafel", "hummus", "parrilla", "pescados", "shawarma"]}
+{"ts": "2026-11-30T18:47:50-03:00", "prueba": "P16", "rid": "e2e-p16-72237bfb71", "registro": 201, "duplicado": 409, "escalada": 201}
+{"ts": "2026-11-30T18:48:21-03:00", "prueba": "P17", "rid": null, "invalida": 401, "valida": 200, "httponly": true}
+{"ts": "2026-11-30T18:48:30-03:00", "prueba": "P19", "rid": null, "reserva": 1}
+{"ts": "2026-11-30T18:48:36-03:00", "prueba": "P20", "rid": null, "producto": 11}
+{"ts": "2026-11-30T18:48:37-03:00", "prueba": "P21", "rid": null, "http": 201}
+{"ts": "2026-11-30T18:48:47-03:00", "prueba": "P22", "rid": null, "pedido": 9, "stock_inicial": 41, "stock_final": 41}
+{"ts": "2026-11-30T18:48:55-03:00", "prueba": "P23", "rid": null, "contacto_admin": 200}
+{"ts": "2026-11-30T18:48:56-03:00", "prueba": "P24", "rid": null, "eventos_stream": 4, "sin_secreto": "UNAUTHENTICATED", "invalida": "INVALID_ARGUMENT"}
+{"ts": "2026-11-30T18:48:58-03:00", "prueba": "P25", "rid": null, "puerto": 9001, "sin_secreto": 403, "secreto_equivocado": 403}
+{"ts": "2026-11-30T18:48:59-03:00", "prueba": "P25", "rid": null, "puerto": 9002, "sin_secreto": 403, "secreto_equivocado": 403}
+{"ts": "2026-11-30T18:49:01-03:00", "prueba": "P25", "rid": null, "puerto": 9003, "sin_secreto": 403, "secreto_equivocado": 403}
+{"ts": "2026-11-30T18:49:02-03:00", "prueba": "P25", "rid": null, "puerto": 8050, "sin_secreto": 403, "secreto_equivocado": 403}
+{"ts": "2026-11-30T18:49:05-03:00", "prueba": "P25-payments", "rid": null, "secreto_gateway_en_payments": 403}
+{"ts": "2026-11-30T18:49:18-03:00", "prueba": "P05", "rid": "e2e-p05-651598b1d9", "pedido": 10, "http_con_payments_caido": 201, "observacion_reintento_misma_clave": {"http": 201, "estado": "pending", "pagos": 0}, "stock_inicial": 41, "stock_final": 41}
+{"ts": "2026-11-30T18:49:33-03:00", "prueba": "P09-inventory", "rid": "e2e-p09-inv-56433b49a0", "aviso": "Información de inventario no disponible temporalmente; mostrando datos base.", "tras_recuperacion": "completo"}
+{"ts": "2026-11-30T18:49:48-03:00", "prueba": "P09-clients", "rid": "e2e-p09-cli-d7ebb4b665", "aviso": "Datos de cliente no disponibles temporalmente.", "tras_recuperacion": "completo"}
+{"ts": "2026-11-30T18:50:03-03:00", "prueba": "P09-orders", "rid": "e2e-p09-ord-e5c727153f", "http": 200, "resumen": null}
+{"ts": "2026-11-30T18:50:19-03:00", "prueba": "P12-expirada", "rid": null, "ttl_prueba_segundos": 3, "tras_expirar": 401, "nota": "entorno distinto: SESSION_TTL=3 solo durante esta prueba"}
+{"ts": "2026-11-30T18:51:16-03:00", "prueba": "P17-ratelimit", "rid": null, "secuencia": [401, 401, 401, 401, 401, 429]}
+{"ts": "2026-11-30T18:51:20-03:00", "prueba": "P16-ratelimit", "rid": null, "secuencia": [201, 201, 201, 201, 201, 429]}
+{"ts": "2026-11-30T18:51:25-03:00", "prueba": "P21-ratelimit", "rid": null, "secuencia": [201, 201, 201, 201, 201, 429]}

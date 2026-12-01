@@ -162,3 +162,60 @@ Manuales (P15, P18, P27): capturas en manual/ + viewport + navegador
 Restricciones de interpretación: ________
 ```
 Los recorridos críticos (P01–P13) se ejecutan en **dos RUN independientes** (`RUN_A`, `RUN_B`) con el mismo commit; los resultados de ambos se conservan, incluidos los intermitentes.
+
+
+---
+
+# RUN OFICIALES (commit `0252a6c2da30f317cb83e5b4221d40adb8af6ee2`, árbol limpio)
+
+> Estas fichas **sustituyen** a RUN01–RUN14 (histórico no verificado). Cada una tiene su carpeta en `docs/evidencias/` con `ficha-entorno.json` (commit, fecha, entorno), salida completa y evidencias. Entorno de todas: Windows 10 (10.0.19045), Python 3.12.2, ejecutor `silel`, estado inicial `reiniciar_datos_demo.py`.
+
+## RUN_A — suite real, primera ejecución
+- **Fecha/hora:** 2026-11-30 18:45:45 -03:00 · **Duración:** 309,74 s · **Comando:** `scripts\ejecutar-run.ps1 -Run RUN_A`
+- **Pruebas:** P01–P14 (parte API de P14), P16, P17, P19–P25 y los fallos inducidos P05, P09, P12-expirada y los límites de tasa (33 funciones de prueba contra procesos y puertos reales).
+- **Resultado observado:** `33 passed in 309.74s`. 0 fallidas, 0 bloqueadas, 0 omitidas.
+- **Evidencias:** `RUN_A/salida-pytest.txt`, `resultado-junit.xml`, `evidencias.jsonl` (estado HTTP y `rid` por prueba), `persistencia-final.txt`, `logs/` (logs completos de los 7 servicios), `logs_por_rid/` (9 archivos: el mismo `rid` en gateway, auth, orders, inventory y payments), `servicio_*.log`.
+- **Correlación:** P01 `rid=e2e-p01-efd308d80b` · P02 `e2e-p02-b9a7fa9520` · P05 `e2e-p05-651598b1d9` · P06 `e2e-p06-aafce2282a` · P11 `e2e-p11-67f98820bd` · P16 `e2e-p16-72237bfb71`. (Las demás pruebas dejan en `evidencias.jsonl` su estado HTTP y datos, sin `rid` propio.)
+- **Observaciones (registradas antes de interpretar):** P05: con Payments detenido `POST /api/orders` respondió 201 con `status=pending`, 0 pagos; el reintento con la misma `X-Idempotency-Key` respondió 201, `pending`, 0 pagos; el stock quedó reservado (41) y la anulación por admin lo restituyó. P09-orders: 200 con `resumenPedido: null`. P01: pedido #1 por $10.400, stock 50 → 48.
+- **Restricciones de interpretación:** un solo equipo, SQLite, datos ficticios; Payments es un doble de prueba.
+
+## RUN_B — repetición independiente
+- **Fecha/hora:** 2026-11-30 18:53:41 -03:00 · **Duración:** 307,99 s · mismo commit, mismo comando con `-Run RUN_B`, desde estado inicial restaurado.
+- **Resultado observado:** `33 passed in 307.99s`. 0 fallidas, 0 bloqueadas, 0 omitidas.
+- **Correlación:** P01 `rid=e2e-p01-2dcf5cdaaa` · P02 `e2e-p02-9d132f4fdd` · P05 `e2e-p05-7429aab68b` · P06 `e2e-p06-29e8be646d` · P11 `e2e-p11-62744eb111` · P16 `e2e-p16-ef964dd6d9`.
+- **Observaciones:** idénticas a RUN_A (P05 pending/0 pagos/sin cobro en reintento; P09-orders `null`). **No hubo resultados intermitentes** entre RUN_A y RUN_B.
+
+## RUN_P26 — regresión en memoria
+- **Fecha/hora:** 2026-11-30 19:11:26 -03:00 · **Comando:** `py -m pytest tests -q` (sin servicios).
+- **Resultado observado:** `42 passed, 33 skipped in 60.74s`. Las 33 omitidas son `tests/e2e_real` (se omiten porque no hay servicios; se ejecutan en RUN_A y RUN_B). Evidencias: `RUN_P26/salida-pytest.txt`, `resultado-junit.xml`, `ficha-entorno.json`.
+
+## RUN_M — pruebas de navegador (P14-interfaz, P15, P18, P27)
+- **Fecha/hora:** 2026-11-30 19:10:12 -03:00 · **Herramienta:** `scripts\capturas_e3.py` (Chrome 158.0.8127.88 headless con Playwright, canal Chrome instalado) · Código del sistema en el commit `0252a6c` (el script es un archivo nuevo que no modifica el sistema).
+- **Viewports:** escritorio 1366×768 y móvil 390×844 (emulación, factor 2, táctil).
+- **Método declarado:** el inicio de sesión se hace por API (cookie HttpOnly en el contexto); el resto del recorrido se ejecuta por interfaz. Las capturas de red y de almacenamiento (C01, C01b, C04, C04b, C08) son **capturas manuales del panel DevTools de Chrome** tomadas por el equipo en una sesión aparte (2026-11-30, 20:16–20:39 -03:00; sin restaurar el estado inicial: el pedido de C01 es el #4); las tarjetas que genera el script para esas pruebas quedaron en `CAPTURAS_A/_reemplazadas_por_capturas_manuales/` y no se usan. P15 bloquea solo `/public/menu` (no «Offline» del navegador ni caída del gateway).
+- **Resultados observados:**
+  - P14 (interfaz): el filtro Hummus muestra solo platos de categoría Hummus; `?categoria=inexistente` muestra «No hay platos en esta categoría». → **Aprobada** (C06a, C06b).
+  - P15: con `/public/menu` bloqueada se muestra «No se pudo cargar el menu…»; al quitar el bloqueo el menú vuelve. → **Aprobada** (C07a, C07b).
+  - P18: `localStorage` = `[{"id":1,"cantidad":1},{"id":2,"cantidad":2}]` (solo `id` y `cantidad`) y persiste tras recargar (`true`). → **Aprobada** (C08).
+  - P27: sin desbordamiento horizontal en menú, carrito, entrega, confirmación y «Mis pedidos» en ambos viewports; menú hamburguesa operable (C10b); `POST /api/orders` 201 en ambos (`X-Request-ID` `d175ac4b…` escritorio, `bbfb44e4…` móvil); **botones `+`/`−` y eliminar del carrito de 23–26 × 31–32 px, por debajo de los 44 px de la lista de verificación** (los botones «Continuar» y «Confirmar» miden 60–84 px de alto). Mensajes de validación y rotación **no** verificados. → **Parcial**.
+  - C04/C04b: el navegador de `silenay` recibe 403 al abrir el pedido de `ana` (`X-Request-ID 2d6baf86…`). C09: con la sesión cerrada, «Mis pedidos» pide ingresar. C05: el panel admin muestra «No tienes permisos de administrador (403)».
+- **Evidencias:** `docs/evidencias/CAPTURAS_A/` (capturas generadas y manuales, y `ficha-capturas.json`).
+
+## Índice de evidencias oficiales
+
+| ID | Descripción | Ubicación |
+|---|---|---|
+| EA | Salida completa, JUnit, evidencias por prueba, persistencia, logs de RUN_A | `docs/evidencias/RUN_A/` |
+| EB | Ídem para RUN_B | `docs/evidencias/RUN_B/` |
+| EP | Regresión en memoria | `docs/evidencias/RUN_P26/` |
+| C01 / C01b | DevTools (manual): `POST /api/orders` 201, `X-Request-ID` `876c32fa…`, cuerpo sin precios | `CAPTURAS_A/C01-network-pedido-headers.png`, `C01b-network-pedido-payload.png` |
+| C02 | Confirmación con resumen GraphQL | `CAPTURAS_A/C02-confirmacion-graphql.png` |
+| C03 | Mis pedidos de `ana` | `CAPTURAS_A/C03-mis-pedidos.png` |
+| C04 / C04b | DevTools (manual): pedido ajeno → 403, `X-Request-ID` `5f4dcbe0…`, cuerpo de la respuesta | `CAPTURAS_A/C04-idor-403-headers.png`, `C04b-idor-403-response.png` |
+| C05 | Panel admin visto por un `user` | `CAPTURAS_A/C05-sin-permiso.png` |
+| C06a / C06b | Filtro de categoría y estado vacío | `CAPTURAS_A/C06a-…`, `C06b-…` |
+| C07a / C07b | Error de comunicación del menú y recuperación | `CAPTURAS_A/C07a-…`, `C07b-…` |
+| C08 | DevTools (manual): `localStorage` del carrito, solo `id` y `cantidad` | `CAPTURAS_A/C08-localstorage-devtools.png` |
+| C09 | Sesión cerrada: pide ingresar | `CAPTURAS_A/C09-sesion-expirada.png` |
+| C10–C14, C10b | Móvil 390×844: menú, hamburguesa, carrito, entrega, confirmación, mis pedidos | `CAPTURAS_A/C1*-movil-*.png` |
+| P27-escritorio-* | Escritorio 1366×768: menú, carrito, entrega, confirmación, mis pedidos | `CAPTURAS_A/P27-escritorio-*.png` |

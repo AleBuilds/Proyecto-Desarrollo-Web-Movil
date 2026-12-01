@@ -1,0 +1,19 @@
+# P11 · rid=e2e-p11-67f98820bd · 2026-11-30T18:47:28-03:00
+
+## API_Gateway_8000.log (7 líneas)
+2026-11-30 18:47:26,094 INFO rid=e2e-p11-67f98820bd GATEWAY -> AUTH SERVICE: solicita validación de sesión (POST http://127.0.0.1:8100/introspect, secreto adjunto no registrado)
+2026-11-30 18:47:26,109 INFO rid=e2e-p11-67f98820bd AUTH SERVICE -> GATEWAY: respuesta 200
+2026-11-30 18:47:26,109 INFO rid=e2e-p11-67f98820bd sesión VALIDADA por Auth Service: user=silenay roles=['user']
+2026-11-30 18:47:26,109 INFO rid=e2e-p11-67f98820bd RBAC permitido user=silenay GET /orders/7
+2026-11-30 18:47:26,109 INFO rid=e2e-p11-67f98820bd GATEWAY ENRUTA GET /api/orders/7 -> http://127.0.0.1:9002/orders/7 (inyecta secreto interno y contexto de identidad)
+2026-11-30 18:47:26,855 INFO rid=e2e-p11-67f98820bd BACKEND http://127.0.0.1:9002 respondió 403
+2026-11-30 18:47:26,855 INFO rid=e2e-p11-67f98820bd ip=127.0.0.1 GET /api/orders/7 -> 403 1407ms
+
+## Auth_Service_8100.log (3 líneas)
+2026-11-30 18:47:26,109 INFO [auth] rid=e2e-p11-67f98820bd secreto de introspección VERIFICADO (llamante autorizado: gateway) POST /introspect
+2026-11-30 18:47:26,109 INFO [auth] rid=e2e-p11-67f98820bd DB dbIdentity SELECT sessions (consulta por token, valor no registrado)
+2026-11-30 18:47:26,109 INFO [auth] rid=e2e-p11-67f98820bd AUTENTICACION/AUTORIZACION: sesión activa user=silenay roles=['user'] -> active=true
+
+## Orders_9002.log (2 líneas)
+2026-11-30 18:47:26,855 INFO [orders] rid=e2e-p11-67f98820bd secreto interno VERIFICADO GET /orders/7
+2026-11-30 18:47:26,855 INFO [orders] rid=e2e-p11-67f98820bd identidad recibida del gateway user=silenay roles=['user']
